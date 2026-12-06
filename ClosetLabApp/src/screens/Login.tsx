@@ -3,48 +3,55 @@ import { View, Text, StyleSheet, ImageBackground, Alert } from "react-native";
 import CustomInput from "../components/CustomInput";
 import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
+import { useAuth } from "../contexts/AuthContext";
 
 
 export default function Login ({navigation} : any){
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const {login} = useAuth();
 
-    const handleOnPressLogIn = () => {
-        if (email.trim() === "" && password.trim() === "") {
-            Alert.alert(
-                "Campos obligatorios",
-                "Por favor, ingresa tu correo y contraseña."
-            );
+    const handleOnPressLogIn = async () => {
+        try{
+            if (email.trim() === "" && password.trim() === "") {
+                Alert.alert(
+                    "Campos obligatorios",
+                    "Por favor, ingresa tu correo y contraseña."
+                );
+                return;
+            }
+
+            if (email.trim() === "") {
+                Alert.alert(
+                    "Correo requerido",
+                    "Por favor, ingresa tu correo electrónico."
+                );
+                return;
+            }
+
+            if (password.trim() === "") {
+                Alert.alert(
+                    "Contraseña requerida",
+                    "Por favor, ingresa tu contraseña."
+                );
             return;
-        }
+            }
 
-        if (email.trim() === "") {
-            Alert.alert(
-                "Correo requerido",
-                "Por favor, ingresa tu correo electrónico."
-            );
-            return;
+            if(!email.includes("@")){
+                Alert.alert(
+                    "Esta ingresando un correo invalido",
+                    "Por favor, ingresa un correo valido"
+                );
+                
+                return;
+            }
+            await login(email, password);
+            navigation.navigate("TabScreen", {email});
+        }catch(error: any){
+            console.log("error al iniciar sesion", error.message)
         }
-
-        if (password.trim() === "") {
-            Alert.alert(
-                "Contraseña requerida",
-                "Por favor, ingresa tu contraseña."
-            );
-        return;
-        }
-
-        if(!email.includes("@")){
-            Alert.alert(
-                "Esta ingresando un correo invalido",
-                "Por favor, ingresa un correo valido"
-            );
-            
-            return;
-        }
-
-        navigation.navigate("TabScreen", {email});
+        
     };
 
     const handleOnPressSignUp = () => {

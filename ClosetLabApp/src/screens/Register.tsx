@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, ImageBackground, Alert } from "react-native";
 import CustomInput from "../components/CustomInput";
 import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
+import { useAuth } from "../contexts/AuthContext";
 
 
 export default function Register ({navigation} : any){
@@ -12,51 +13,66 @@ export default function Register ({navigation} : any){
     const [nombre, setNombre] = useState("");
     const [apellido, setApellido] = useState("");
     const [user, setUser] = useState("");
+    const {register} = useAuth();
 
-    const handleOnPressSignUp = () => {
-        if (email.trim() === "" && password.trim() === ""
-            && nombre.trim() === "" && password.trim() === "") {
-            Alert.alert(
-                "Campos obligatorios",
-                "Por favor, ingrese sus datos"
-            );
+    const handleOnPressSignUp = async () => {
+        try{
+            if (email.trim() === "" && password.trim() === ""
+                && nombre.trim() === "") {
+                Alert.alert(
+                    "Campos obligatorios",
+                    "Por favor, ingrese sus datos"
+                );
+                return;
+            }
+
+            if (email.trim() === "") {
+                Alert.alert(
+                    "Correo requerido",
+                    "Por favor, ingresa tu correo electrónico."
+                );
+                return;
+            }
+
+            if (password.trim() === "") {
+                Alert.alert(
+                    "Contraseña requerida",
+                    "Por favor, ingresa tu contraseña."
+                );
             return;
-        }
+            }
 
-        if (email.trim() === "") {
-            Alert.alert(
-                "Correo requerido",
-                "Por favor, ingresa tu correo electrónico."
-            );
+            if (nombre.trim() === "") {
+                Alert.alert(
+                    "Nombre requerido",
+                    "Por favor, ingresa tu nombre."
+                );
             return;
+            }
+
+            if(!email.includes("@")){
+                Alert.alert(
+                    "Esta ingresando un correo invalido",
+                    "Por favor, ingresa un correo valido"
+                );
+            }
+
+
+            if(password.length < 6){
+                Alert.alert(
+                    "Esta ingresando una contraseña muy debil",
+                    "Por favor, ingresa una contraseña adecuada"
+                );
+                
+                return;
+            }
+            await register(email, password, nombre, apellido);
+            navigation.navigate("LoginScreen");
+
+        }catch(error: any){
+            console.log("error al registrarse", error.message)
         }
-
-        if (password.trim() === "") {
-            Alert.alert(
-                "Contraseña requerida",
-                "Por favor, ingresa tu contraseña."
-            );
-        return;
-        }
-
-        if(!email.includes("@")){
-            Alert.alert(
-                "Esta ingresando un correo invalido",
-                "Por favor, ingresa un correo valido"
-            );
-        }
-
-
-        if(password.length < 4){
-            Alert.alert(
-                "Esta ingresando una contraseña muy debil",
-                "Por favor, ingresa una contraseña adecuada"
-            );
-            
-            return;
-        }
-
-        navigation.navigate("LoginScreen");
+        
     };
 
     const handleOnPressLogIn = () => {

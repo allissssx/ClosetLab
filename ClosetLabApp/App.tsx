@@ -10,6 +10,7 @@ import {
   CormorantGaramond_400Regular,
   CormorantGaramond_600SemiBold,
 } from "@expo-google-fonts/cormorant-garamond";
+import { AuthProvider } from './src/contexts/AuthContext';
 
 export default function App() {
     const [fontsLoaded] = useFonts({
@@ -23,9 +24,10 @@ export default function App() {
   }
 
   return (
-  
-    <NavigationContainer>
+    <AuthProvider>
+      <NavigationContainer>
         <StackNavigator />
-    </NavigationContainer>
+      </NavigationContainer>
+    </AuthProvider>
   );
 }
