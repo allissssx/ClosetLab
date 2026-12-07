@@ -1,14 +1,18 @@
 import { View, Text, ImageBackground, StyleSheet, ScrollView, Image} from "react-native";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 export default function Profile({ route }: any) {
     const { email } = route.params;
 
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
+
     return (
         
         <ImageBackground
-            source={require('../../assets/fondo3.jpg')}
+            source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
                 
@@ -35,7 +39,8 @@ export default function Profile({ route }: any) {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
         flex: 1,
         width: '100%',
@@ -61,7 +66,7 @@ const styles = StyleSheet.create({
     },
 
     texto:{
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         fontFamily: "CormorantGaramond_600SemiBold",
         fontSize: 17,
         paddingBottom: 5
@@ -71,7 +76,7 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
         paddingHorizontal: 20,
         borderWidth: 1,
-        borderColor: '#33312f',
+        borderColor: colors.secondary,
         borderRadius: 10,
         marginTop: 40,
         marginBottom: 20

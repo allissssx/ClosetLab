@@ -4,6 +4,7 @@ import CustomInput from "../components/CustomInput";
 import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
 import { useAuth } from "../contexts/AuthContext";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 
 export default function Register ({navigation} : any){
@@ -14,6 +15,8 @@ export default function Register ({navigation} : any){
     const [apellido, setApellido] = useState("");
     const [user, setUser] = useState("");
     const {register} = useAuth();
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
     const handleOnPressSignUp = async () => {
         try{
@@ -82,10 +85,10 @@ export default function Register ({navigation} : any){
 
     return(
         <ImageBackground
-            source={require('../../assets/fondo2.jpg')}
-            style={styles.background}
-            resizeMode="cover"
-        >
+                source={colors.backgroundPrimary}
+                style={styles.background}
+                resizeMode="cover"
+                >
         <View style={styles.container}>
             <Sectiontitle text= "Registrarse" tipo= "Titulo"/>
             
@@ -130,40 +133,39 @@ export default function Register ({navigation} : any){
                     <Text style={styles.text}>¿Ya tienes una cuenta?</Text>
                     <CustomButton title = "Iniciar Sesión" onPressButton={handleOnPressLogIn} variant='tertiary'/>
                 </View>
-               
             </View>
         </View>
         </ImageBackground>
     );
 }
 
-const styles = StyleSheet.create({
-    background: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
+const getStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        background: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+    },
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 40
+    },
+    buttonsContainer:{
+        padding: 15,
+        alignItems: "center"
+    },
 
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal:40
-  },
-  buttonsContainer:{
-    padding: 15,
-    alignItems: "center"
-  },
-
-  loginButton:{
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  text:{
-    fontSize: 15,
-    color: '#90272a', 
-    fontFamily: "CormorantGaramond_600SemiBold",
-    letterSpacing: 0.3,
-  }
-});
+    loginButton:{
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    text:{
+        fontSize: 15,
+        color: colors.text, 
+        fontFamily: "CormorantGaramond_600SemiBold",
+        letterSpacing: 0.3,
+    }
+    });

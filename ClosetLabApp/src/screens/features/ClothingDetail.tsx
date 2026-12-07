@@ -2,6 +2,7 @@ import { View,Text, Image, StyleSheet, ImageBackground } from "react-native"
 import { MainTabsScreenProps, RootStackParamList, RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { clothes } from "../../utils/prendas";
 import Sectiontitle from "../../components/SectionTitle";
+import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
 
 type Props = RootStackScreenProps<"ClothingDetailScreen">;
 
@@ -10,6 +11,9 @@ export default function ClothingDetail({ route }: Props){
 
     const { id } = route.params;
     const prenda = clothes.find(item => item.id === id);
+
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
     if (!prenda) {
         return (
@@ -21,7 +25,7 @@ export default function ClothingDetail({ route }: Props){
 
     return (
         <ImageBackground
-            source={require('../../../assets/fondo2.jpg')}
+            source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
         <View style={styles.imagecontainer}>
@@ -40,7 +44,8 @@ export default function ClothingDetail({ route }: Props){
         );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
         flex: 1,
         width: '100%',
@@ -61,7 +66,7 @@ const styles = StyleSheet.create({
     texto:{
         fontFamily: 'CormorantGaramond_400Regular',
         fontSize: 20,
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         textAlign: 'center'
     },
     textcontainer:{

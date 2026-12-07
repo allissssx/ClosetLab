@@ -6,6 +6,7 @@ import CustomButton from "../../components/CustomButton";
 import { RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { Ionicons } from "@expo/vector-icons";
 import CustomInput from "../../components/CustomInput";
+import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
 
 type Props = RootStackScreenProps<"AddClothingScreen">;
 
@@ -15,6 +16,9 @@ export default function AddClothing(){
     const [precio, setPrecio] = useState("");
     const [talla, setTalla] = useState("");
     const [estado, setEstado] = useState("");
+    
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
      const handleSave = () => {
         if (nombre.trim() === "" && categoria.trim() === ""
@@ -55,13 +59,13 @@ export default function AddClothing(){
 
     return(
         <ImageBackground
-        source={require("../../../assets/fondo3.jpg")}
+        source={colors.backgroundSecondary}
         style={styles.background}
         resizeMode="cover">
         
         <View style={styles.container}>
             <View style={styles.agregarimg}>
-                <Ionicons name={"add-circle"} size={30} color={'#651d20'} style={styles.icono} />
+                <Ionicons name={"add-circle"} size={30} color={colors.primary} style={styles.icono} />
                 <Text style={styles.texto}>Agrega la imagen de tu prenda</Text>
             </View>
             <View>
@@ -105,7 +109,8 @@ export default function AddClothing(){
     )
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
         flex: 1,
         width: '100%',
@@ -120,7 +125,7 @@ const styles = StyleSheet.create({
 
     agregarimg:{
         borderWidth: 3,
-        borderColor: '#651d20',
+        borderColor: colors.primary,
         borderRadius: 8,
         width: "80%",
         height: 300,
@@ -135,7 +140,7 @@ const styles = StyleSheet.create({
     texto:{
         fontFamily: 'CormorantGaramond_600SemiBold',
         fontSize: 18,
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         textAlign: 'center',
         marginTop: 'auto'
     },

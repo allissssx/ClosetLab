@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { View, Image, StyleSheet, ImageSourcePropType, Dimensions, FlatList } from "react-native";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type ImageCarouselProps = {
     images: ImageSourcePropType[];
@@ -10,6 +11,9 @@ export default function ImageCarousel({images}: ImageCarouselProps){
 
     const [currentIndex, setCurrentIndex] = useState(0);
     const flatListRef = useRef<FlatList<ImageSourcePropType>>(null);
+
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
     useEffect(() => {
         if (images.length <= 1) return;
@@ -49,7 +53,8 @@ export default function ImageCarousel({images}: ImageCarouselProps){
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     container: {
     width: 250,
     alignItems: "center",
@@ -76,7 +81,7 @@ const styles = StyleSheet.create({
     },
 
     activeDot: {
-        backgroundColor: "#651d20",
+        backgroundColor: colors.primary,
         width: 20,
     },
 });

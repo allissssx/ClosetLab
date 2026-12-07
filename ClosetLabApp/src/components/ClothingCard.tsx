@@ -1,5 +1,6 @@
 import { View, Image, Text, StyleSheet } from "react-native";
 import CustomButton from "./CustomButton";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type cardProps= {
     name: string;
@@ -10,9 +11,12 @@ type cardProps= {
 }
 
 export default function ClothingCard({name, categoria, image, venta=false, precio= 0}: cardProps){
-const formatearPrecio = (precio: number): string => {
-  return `L ${precio.toFixed(2)}`;
-};
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
+
+    const formatearPrecio = (precio: number): string => {
+    return `L ${precio.toFixed(2)}`;
+    };
     return(
         <View style={styles.container}>
             <Image source={image} style={styles.imagen}/>
@@ -29,14 +33,15 @@ const formatearPrecio = (precio: number): string => {
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     container:{
         borderWidth: 2,
-        borderColor: '#33312f',
+        borderColor: colors.secondary,
         borderRadius: 10,
         padding: 6,
         width: '100%',
-        backgroundColor: '#0a0a0a'
+        backgroundColor: colors.background
     },
 
     imagen:{
@@ -49,20 +54,20 @@ const styles = StyleSheet.create({
     nombre:{
         fontFamily: 'CormorantGaramond_600SemiBold',
         fontSize: 20,
-        color: '#7c2c30',
+        color: colors.text,
         textAlign: 'center'
     },
 
     categ:{
         fontFamily: 'CormorantGaramond_400Regular',
         fontSize: 15,
-        color: '#726e68',
+        color: colors.textSecondary,
         textAlign: 'center'
     },
     precio: {
         fontFamily: 'CormorantGaramond_400Regular',
         fontSize: 15,
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         textAlign: 'center'
     }
 });

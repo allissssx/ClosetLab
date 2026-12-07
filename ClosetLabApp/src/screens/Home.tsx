@@ -1,12 +1,17 @@
-import { View,Text, StyleSheet, ScrollView, ImageBackground } from "react-native"
+import { View,Text, StyleSheet, ScrollView, ImageBackground, Switch } from "react-native"
 import ClothingCard from "../components/ClothingCard"
 import ImageCarousel from "../components/ImageCarousel";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { clothes } from "../utils/prendas";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { isDefined } from "react-native-reanimated/lib/typescript/common";
 
 
 export default function Home({navigation} : any){
+
+    const {colors, toggleTheme, isDark} = useTheme();
+    const styles= getStyles(colors);
 
     const handleOnPressCloset = () => {
         navigation.navigate("ClosetScreen")
@@ -19,15 +24,20 @@ export default function Home({navigation} : any){
     }
     return(
         <ImageBackground
-              source={require('../../assets/fondo3.jpg')}
-                    style={styles.background}
-              resizeMode="cover"
-            >
+                source={colors.backgroundSecondary}
+                style={styles.background}
+                resizeMode="cover"
+                >
         <ScrollView style={styles.container}>
+            <Switch value={isDark} onValueChange={toggleTheme} 
+            thumbColor={isDark ? colors.primary : colors.secondary}
+            trackColor={{false: colors.primary, true: colors.secondary}}/>
+
             <View style={styles.titles}>
                 <Sectiontitle text={"ClosetLab"} tipo={"Titulo"} />
                 <Sectiontitle text={" Descubre nuevas combinaciones con lo que ya tienes"} tipo={"Subtitulo"} />
             </View>
+
             <View style={styles.carousel}>
                 <ImageCarousel images={clothes.map((item) => item.image)}/>
                 <CustomButton title={"Ver todas mis prendas"} onPressButton={handleOnPressCloset} variant="primary" />
@@ -38,19 +48,18 @@ export default function Home({navigation} : any){
                 <Text style={styles.texto}>Comparte prendas que ya no utilizas con otros usuarios o para intercambio o venta</Text>
                 <CustomButton title={"Ir a la tienda"} onPressButton={handleOnPressStore} variant="primary" />
             </View>
-           
-            
         </ScrollView>
-        </ImageBackground>
+    </ImageBackground>
     );
 }
 
-const styles = StyleSheet.create({
-    background: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
+const getStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        background: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+    },
     container:{
         paddingHorizontal: 20,
         paddingVertical: 60,
@@ -66,11 +75,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 40,
         borderWidth: 1,
-        borderColor: '#b7b4ae',
+        borderColor: colors.secondary,
         borderRadius: 10
     },
     texto:{
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         fontFamily: "CormorantGaramond_600SemiBold",
         fontSize: 20,
         textAlign: 'center',
@@ -81,7 +90,7 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 80,
         borderWidth: 1,
-        borderColor: '#b7b4ae',
+        borderColor: colors.secondary,
         borderRadius: 10
     }
 });

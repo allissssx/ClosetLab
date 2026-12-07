@@ -6,6 +6,7 @@ import CustomButton from "../components/CustomButton";
 import { Ionicons } from "@expo/vector-icons";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -13,6 +14,9 @@ type Props = MainTabsScreenProps<"StoreScreen">;
 export default function Store({ navigation }: Props){
 
     const [categoria, setCategoria] = useState("Todo");
+
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
     const prendaVenta = clothes.filter(
         (item) =>
@@ -31,13 +35,13 @@ export default function Store({ navigation }: Props){
 
     return(
         <ImageBackground
-            source={require('../../assets/fondo3.jpg')}
+            source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
             <View style={styles.header}>
                 <View style={styles.title}>
                     <Sectiontitle text={"Tienda"} tipo={"Titulo"} />
-                    <Ionicons name={"cart"} size={30} color={'#651d20'} style={styles.cart} />
+                    <Ionicons name={"cart"} size={30} color={colors.title} style={styles.cart} />
                 </View>
                     
                 <Sectiontitle text={"Compra, vende o intercambia prendas que ya no utilices"} tipo={"Subtitulo"} />
@@ -74,7 +78,8 @@ export default function Store({ navigation }: Props){
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
     flex: 1,
     width: '100%',

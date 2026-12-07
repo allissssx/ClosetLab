@@ -3,10 +3,13 @@ import { View,Text, Alert, ImageBackground, FlatList, ScrollView, Image, Pressab
 import { clothes } from "../utils/prendas";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 
 export default function Outfit(){
-
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
+        
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
     const selectedClothes = clothes.filter(item =>
@@ -32,7 +35,7 @@ export default function Outfit(){
 
     return(
         <ImageBackground
-        source={require("../../assets/fondo3.jpg")}
+        source={colors.backgroundSecondary}
         style={styles.background}
         resizeMode="cover"
         >
@@ -91,7 +94,8 @@ export default function Outfit(){
     )
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
         flex: 1,
         width: '100%',
@@ -104,7 +108,7 @@ const styles = StyleSheet.create({
     },
 
     preview: {
-        backgroundColor: "#33312f",
+        backgroundColor: colors.secondary,
         padding: 15,
         borderRadius: 15,
         marginVertical: 18,
@@ -114,12 +118,12 @@ const styles = StyleSheet.create({
     previewtitulo: {
         fontFamily: 'CormorantGaramond_600SemiBold',
         fontSize: 18,
-        color: '#b7b4ae',
+        color: colors.textSecondary,
         marginBottom: 12,
     },
 
     previewtext: {
-        color: "gray",
+        color: colors.textSecondary,
         marginVertical: 20,
         fontFamily: 'CormorantGaramond_400Regular',
     },
@@ -143,15 +147,15 @@ const styles = StyleSheet.create({
 
     card: {
         width: "48%",
-        backgroundColor: "#0a0a0a",
+        backgroundColor: colors.background,
         padding: 10,
         borderRadius: 10,
         borderWidth: 2,
-        borderColor: "#33312f",
+        borderColor: colors.secondary,
     },
 
     selectedcard: {
-        borderColor: "#b7b4ae",
+        borderColor: colors.tertiary,
     },
 
     imagen: {
@@ -165,14 +169,14 @@ const styles = StyleSheet.create({
         marginTop: 8,
         fontFamily: 'CormorantGaramond_600SemiBold',
         fontSize: 18,
-        color: '#7c2c30',
+        color: colors.text,
         textAlign: 'center'
     },
 
     text: {
         fontFamily: 'CormorantGaramond_600SemiBold',
         marginTop: 5,
-        color: "#726e68",
+        color: colors.textSecondary,
         fontSize: 15,
         textAlign: 'center'
     },

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { View, Text, StyleSheet, ImageBackground, Alert } from "react-native";
+import { View, Text, StyleSheet, ImageBackground, Alert, Switch } from "react-native";
 import CustomInput from "../components/CustomInput";
 import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
 import { useAuth } from "../contexts/AuthContext";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 
 export default function Login ({navigation} : any){
@@ -11,6 +12,8 @@ export default function Login ({navigation} : any){
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const {login} = useAuth();
+    const {colors, toggleTheme, isDark} = useTheme();
+    const styles= getStyles(colors);
 
     const handleOnPressLogIn = async () => {
         try{
@@ -65,11 +68,14 @@ export default function Login ({navigation} : any){
 
     return(
         <ImageBackground
-      source={require('../../assets/fondo.jpg')}
-            style={styles.background}
-      resizeMode="cover"
-    >
+                source={colors.backgroundPrimary}
+                style={styles.background}
+                resizeMode="cover"
+                >
         <View style={styles.container}>
+            <Switch value={isDark} onValueChange={toggleTheme} 
+                        thumbColor={isDark ? colors.primary : colors.secondary}
+                        trackColor={{false: colors.primary, true: colors.secondary}}/>
             <Sectiontitle text= "Iniciar Sesión" tipo= "Titulo"/>
             
             <CustomInput  
@@ -97,20 +103,22 @@ export default function Login ({navigation} : any){
     );
 }
 
-const styles = StyleSheet.create({
-    background: {
-    flex: 1,
-    width: '100%',
-    height: '100%',
-  },
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    paddingHorizontal:40
-  },
-  buttonsContainer:{
-    padding: 15,
-    alignItems: "center"
-  }
-});
+const getStyles = (colors: ThemeColors) =>
+    StyleSheet.create({
+        background: {
+        flex: 1,
+        width: '100%',
+        height: '100%',
+    },
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal:40
+    },
+    buttonsContainer:{
+        padding: 15,
+        alignItems: "center"
+    }
+    });
+

@@ -6,12 +6,16 @@ import CustomButton from "../components/CustomButton";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
 import AddClothing from "./features/AddClothing";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type Props = MainTabsScreenProps<"ClosetScreen">;
 
 
 export default function Closet({ navigation }: Props){
     const [categoria, setCategoria] = useState("Todo");
+
+    const {colors} = useTheme();
+    const styles = getStyles(colors);
 
     const prendasFiltro = clothes.filter((item) => {
         if (categoria === "Todo") {
@@ -23,7 +27,7 @@ export default function Closet({ navigation }: Props){
 
     return(
         <ImageBackground
-            source={require('../../assets/fondo3.jpg')}
+            source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
                 <View style={styles.header}>
@@ -60,7 +64,8 @@ export default function Closet({ navigation }: Props){
     );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colors: ThemeColors) => 
+    StyleSheet.create({  
     background: {
     flex: 1,
     width: '100%',
