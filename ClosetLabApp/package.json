@@ -13,6 +13,8 @@
     "expo": "~57.0.33",
     "expo-font": "~57.0.4",
     "expo-status-bar": "~57.0.1",
+    "i18n": "^0.15.4",
+    "i18n-js": "^4.5.4",
     "react": "19.2.3",
     "react-native": "0.86.3",
     "react-native-gesture-handler": "^3.5.0",
