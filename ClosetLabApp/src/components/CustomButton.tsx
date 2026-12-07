@@ -1,8 +1,10 @@
 import { Pressable, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { CustomButtonProps, CustomButtonVariant } from "../utils/types/ButtonProps";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 export default function CustomButton({title, onPressButton, variant = "primary", disabled=false}: CustomButtonProps){
-    const styles = getStyles(variant);
+    const {colors} = useTheme();
+    const styles = getStyles(variant, colors);
 
     return(
         <Pressable style={styles.button} onPress={onPressButton} disabled={disabled}>
@@ -11,11 +13,11 @@ export default function CustomButton({title, onPressButton, variant = "primary",
     )
 }
 
-const getStyles = (variant: CustomButtonVariant) => 
+const getStyles = (variant: CustomButtonVariant, colors: ThemeColors) => 
     StyleSheet.create({
         button:{
-        backgroundColor: variant === "primary" ? '#471C1E' : 
-                                variant === "secondary" ?  '#333230' : 'transparent' ,
+        backgroundColor: variant === "primary" ? colors.primary : 
+                                variant === "secondary" ?  colors.secondary : 'transparent' ,
             width:  variant === "tertiary" ? "auto" : 250,
             paddingVertical: variant === "tertiary" ? 5 : 15,
             paddingHorizontal: 8,
@@ -24,7 +26,7 @@ const getStyles = (variant: CustomButtonVariant) =>
             marginTop: variant === "tertiary" ? 3 : 15,
         },
         buttonText:{
-            color:"white",
+            color: variant === "tertiary" ? colors.textSecondary : 'white',
             fontWeight: '500',
             fontSize: variant === "tertiary" ? 15 : 20,
             letterSpacing: 0.3,

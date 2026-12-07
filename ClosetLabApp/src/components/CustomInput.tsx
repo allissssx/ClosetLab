@@ -1,6 +1,7 @@
 import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {View, TextInput, StyleSheet, KeyboardTypeOptions, TouchableOpacity, Text,} from "react-native";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type CustomInputTypes = "default" | "email" | "password" | "number";
 type Props = {
@@ -12,7 +13,8 @@ type Props = {
 };
 
 export default function CustomInput({onChangeText, type = "default", value, placeholder, obligatorio = false}: Props) {
-        const styles = getStyles(type);
+    const {colors} = useTheme();
+        const styles = getStyles(type, colors);
 
     const [isSecureText, setIsSecureText] = useState(type === "password");
 
@@ -61,14 +63,14 @@ export default function CustomInput({onChangeText, type = "default", value, plac
   );
 }
 
-const getStyles = (type: CustomInputTypes) => 
+const getStyles = (type: CustomInputTypes, colors: ThemeColors) => 
     StyleSheet.create({    
         wrapper:{
         margin: 5,
         alignSelf:'center'
     },
     inputContainer: {
-        backgroundColor: "#aeb0b7",
+        backgroundColor: colors.input,
         flexDirection: "row",
         alignItems: "center",
         justifyContent: type=== "password" ? "space-between" : undefined,
@@ -88,11 +90,11 @@ const getStyles = (type: CustomInputTypes) =>
         fontFamily: "CormorantGaramond_400Regular"
     },
     text: {
-        color: "white",
+        color: colors.textSecondary,
         fontFamily: "CormorantGaramond_400Regular"
     },
     campoObligatorio:{
-        color: '#90272a',
+        color: colors.text,
     fontFamily: "CormorantGaramond_600SemiBold",
     },
     textcontainer:{

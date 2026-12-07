@@ -1,4 +1,5 @@
 import {StyleSheet, Text, View } from "react-native";
+import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type TitleTypes = "Titulo" | "Subtitulo" 
 type Props = {
@@ -7,7 +8,8 @@ type Props = {
 };
 
 export default function Sectiontitle({text, tipo}: Props){
-    const styles = getStyles(tipo);
+    const {colors} = useTheme();
+        const styles = getStyles(tipo, colors);
 
     return(
         <View>
@@ -16,12 +18,12 @@ export default function Sectiontitle({text, tipo}: Props){
     );
 }
 
-const getStyles = (tipo: TitleTypes) => 
+const getStyles = (tipo: TitleTypes, colors: ThemeColors) => 
     StyleSheet.create({
     title:{
         fontFamily: 'PirataOne_400Regular',
         fontSize: tipo==='Titulo' ? 60 : 25,
-        color: tipo==='Titulo' ? '#651d20' : '#b7b4ae', 
+        color: tipo==='Titulo' ? colors.title : colors.titleSecondary, 
         textAlign: "center"
     }
     });
