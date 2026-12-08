@@ -1,13 +1,16 @@
-import { View, Text, ImageBackground, StyleSheet, ScrollView, Image} from "react-native";
+import { View, Text, ImageBackground, StyleSheet, ScrollView, Image, Switch} from "react-native";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export default function Profile({ route }: any) {
     const { email } = route.params;
 
-    const {colors} = useTheme();
-    const styles = getStyles(colors);
+    const {colors, toggleTheme, isDark} = useTheme();
+    const styles= getStyles(colors);
+    
+    const { language, changeLanguage } = useLanguage();
 
     return (
         
@@ -22,17 +25,33 @@ export default function Profile({ route }: any) {
                     <Image source={require('../../assets/perfil.jpg')} style={styles.imagen}/>
                     <CustomButton title={"Editar perfil"} onPressButton={()=>{}} variant="tertiary"/>
                 </View>
-
+                
                 <View style={styles.caja}>
                     <Text style={styles.texto}>Nombre de usuario: </Text>
                     <Text style={styles.texto}>Correo: {email}</Text>
+                </View>
+
+                <View>
+                    <View style={styles.switchContainer} >
+                        <Text style={styles.texto} >Tema actual: {isDark? "Oscuro":"Claro"} </Text>
+                        <Switch value={isDark} onValueChange={toggleTheme} 
+                        thumbColor={isDark ? colors.primary : colors.secondary}
+                        trackColor={{false: colors.primary, true: colors.secondary}}/>
+                    </View>
+
+                    <View style={styles.switchContainer} >
+                        <Text style={styles.texto}>Lenguage actual: {language==="en"? "English" : "Español"} </Text>
+                        <Switch value={language === "en"} onValueChange={(value) => changeLanguage(value ? "en" : "es")}
+                        thumbColor={isDark ? colors.primary : colors.secondary}
+                        trackColor={{false: colors.primary, true: colors.secondary}}/>
+                    </View>
                 </View>
 
                 <CustomButton title={"Cambiar contraseña"} onPressButton={()=>{}} variant="tertiary"/>
                 
             </ScrollView>
 
-             <View style={styles.boton}>
+                <View style={styles.boton}>
                     <CustomButton title={"Cerrar Sesión"} onPressButton={()=>{}} variant="primary"/>
                 </View>
         </ImageBackground>
@@ -86,6 +105,10 @@ const getStyles = (colors: ThemeColors) =>
         alignItems: 'center',
         marginTop: 'auto',
         padding: 30
+    },
+    switchContainer:{
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
     }
-
 });
