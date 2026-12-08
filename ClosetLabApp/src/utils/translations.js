@@ -76,6 +76,13 @@ export const translations = {
         sizePlaceholder: "Size",
         conditionPlaceholder: "Clothing condition",
         saveClothing: "Save clothing item",
+        putForSale: "Put for sale",
+        invalidCategory: "Invalid category",
+        selectValidCategory: "Select: Top, Bottom, Shoes, Accessories or Dress.",
+        priceRequired: "Price is required",
+        enterValidPrice: "Enter a valid price for the clothing item you want to sell.",
+        imageRequired: "Image required",
+        selectClothingPhoto: "Select a photo for your clothing item.",
     },
     es: {
         login: "Iniciar sesión",
@@ -154,5 +161,12 @@ export const translations = {
         sizePlaceholder: "Talla",
         conditionPlaceholder: "Estado de la prenda",
         saveClothing: "Guardar prenda",
+        putForSale: "Poner a la venta",
+        invalidCategory: "Categoría inválida",
+        selectValidCategory: "Selecciona: Top, Bottom, Calzado, Accesorio o Vestido.",
+        priceRequired: "Precio requerido",
+        enterValidPrice: "Ingresa un precio válido para la prenda que deseas vender.",
+        imageRequired: "Imagen requerida",
+    selectClothingPhoto: "Selecciona una fotografía para tu prenda.",
     }
 };
