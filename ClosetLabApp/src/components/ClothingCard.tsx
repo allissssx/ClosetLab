@@ -1,6 +1,7 @@
 import { View, Image, Text, StyleSheet } from "react-native";
 import CustomButton from "./CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n } from "../contexts/LanguageContext";
 
 type cardProps= {
     name: string;
@@ -24,7 +25,7 @@ export default function ClothingCard({name, categoria, image, venta=false, preci
             <Text style={styles.categ}>{categoria}</Text>
             {venta &&(
                 <View>
-                    <CustomButton title={"Agregar al carrito"} onPressButton={()=> {}} variant="tertiary" />
+                    <CustomButton title={i18n.t("addCart")} onPressButton={()=> {}} variant="tertiary" />
                     <Text style={styles.precio} >{formatearPrecio(precio)} </Text>
                 </View>
                 

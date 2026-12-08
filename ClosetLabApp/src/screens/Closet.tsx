@@ -7,15 +7,16 @@ import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
 import AddClothing from "./features/AddClothing";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 type Props = MainTabsScreenProps<"ClosetScreen">;
-
 
 export default function Closet({ navigation }: Props){
     const [categoria, setCategoria] = useState("Todo");
 
     const {colors} = useTheme();
     const styles = getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
 
     const prendasFiltro = clothes.filter((item) => {
         if (categoria === "Todo") {
@@ -31,16 +32,16 @@ export default function Closet({ navigation }: Props){
             style={styles.background}
             resizeMode="cover">
                 <View style={styles.header}>
-                    <Sectiontitle text={"Mis Prendas"} tipo={"Titulo"} />
-                    <CustomButton title={"Agregar nueva prenda"} 
+                    <Sectiontitle text={i18n.t("closetTitle")} tipo={"Titulo"} />
+                    <CustomButton title={i18n.t("addClothing")} 
                     onPressButton={() => navigation.navigate("AddClothingScreen")} variant="secondary" />
                     <View style={styles.categorias} >
-                        <CustomButton title={"Todo"} onPressButton={() => setCategoria("Todo")} variant="tertiary" />
-                        <CustomButton title={"Tops"} onPressButton={() => setCategoria("Top")} variant="tertiary" />
-                        <CustomButton title={"Bottoms"} onPressButton={() => setCategoria("Bottom")} variant="tertiary" />
-                        <CustomButton title={"Calzado"} onPressButton={() => setCategoria("Calzado")} variant="tertiary" />
-                        <CustomButton title={"Vestidos"} onPressButton={() => setCategoria("Vestido")} variant="tertiary" />
-                        <CustomButton title={"Accesorios"} onPressButton={() => setCategoria("Accesorio")} variant="tertiary" />   
+                        <CustomButton title={i18n.t("all")} onPressButton={() => setCategoria("Todo")} variant="tertiary" />
+                        <CustomButton title={i18n.t("tops")} onPressButton={() => setCategoria("Top")} variant="tertiary" />
+                        <CustomButton title={i18n.t("bottoms")} onPressButton={() => setCategoria("Bottom")} variant="tertiary" />
+                        <CustomButton title={i18n.t("shoes")} onPressButton={() => setCategoria("Calzado")} variant="tertiary" />
+                        <CustomButton title={i18n.t("dresses")} onPressButton={() => setCategoria("Vestido")} variant="tertiary" />
+                        <CustomButton title={i18n.t("accessories")} onPressButton={() => setCategoria("Accesorio")} variant="tertiary" />   
                     </View>
                 </View>
         <FlatList

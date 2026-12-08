@@ -5,6 +5,7 @@ import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
 import { useAuth } from "../contexts/AuthContext";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 
 export default function Login ({navigation} : any){
@@ -14,39 +15,41 @@ export default function Login ({navigation} : any){
     const {login} = useAuth();
     const {colors, toggleTheme, isDark} = useTheme();
     const styles= getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
+
 
     const handleOnPressLogIn = async () => {
         try{
             if (email.trim() === "" && password.trim() === "") {
                 Alert.alert(
-                    "Campos obligatorios",
-                    "Por favor, ingresa tu correo y contraseña."
+                    i18n.t("requiredFields"),
+                    i18n.t("enterEmailPassword")
                 );
                 return;
             }
 
             if (email.trim() === "") {
                 Alert.alert(
-                    "Correo requerido",
-                    "Por favor, ingresa tu correo electrónico."
+                    i18n.t("emailRequired"),
+                    i18n.t("enterEmail")
                 );
                 return;
             }
 
             if (password.trim() === "") {
                 Alert.alert(
-                    "Contraseña requerida",
-                    "Por favor, ingresa tu contraseña."
+                    i18n.t("passwordRequired"),
+                    i18n.t("enterPassword")
                 );
-            return;
+                return;
             }
 
             if(!email.includes("@")){
                 Alert.alert(
-                    "Esta ingresando un correo invalido",
-                    "Por favor, ingresa un correo valido"
+                    i18n.t("invalidEmailTitle"),
+                    i18n.t("invalidEmailMessage")
                 );
-                
+
                 return;
             }
             await login(email, password);
@@ -73,30 +76,28 @@ export default function Login ({navigation} : any){
                 resizeMode="cover"
                 >
         <View style={styles.container}>
-            <Switch value={isDark} onValueChange={toggleTheme} 
-                        thumbColor={isDark ? colors.primary : colors.secondary}
-                        trackColor={{false: colors.primary, true: colors.secondary}}/>
-            <Sectiontitle text= "Iniciar Sesión" tipo= "Titulo"/>
+
+            <Sectiontitle text= {i18n.t("login")} tipo= "Titulo"/>
             
             <CustomInput  
                 onChangeText={setEmail}
                 value={email}
-                placeholder='Correo'
+                placeholder={i18n.t("email")}
                 type='email'
             />
 
             <CustomInput  
                 onChangeText={setPassword}
                 value={password}
-                placeholder='Contraseña'
+                placeholder={i18n.t("password")}
                 type='password'
             />
-            <CustomButton title = "¿Olvidaste tu contraseña?" onPressButton={handleOnPressForgotPwd} variant='tertiary' disabled />
+            <CustomButton title = {i18n.t("forgot")} onPressButton={handleOnPressForgotPwd} variant='tertiary' disabled />
 
 
             <View style ={styles.buttonsContainer}>
-                <CustomButton title = "Iniciar Sesión" onPressButton={handleOnPressLogIn} />
-                <CustomButton title = "Registrarse" onPressButton={handleOnPressSignUp} variant='secondary'/>
+                <CustomButton title = {i18n.t("login")} onPressButton={handleOnPressLogIn} />
+                <CustomButton title = {i18n.t("register")} onPressButton={handleOnPressSignUp} variant='secondary'/>
             </View>
         </View>
         </ImageBackground>

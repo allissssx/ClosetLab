@@ -7,6 +7,7 @@ import { RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { Ionicons } from "@expo/vector-icons";
 import CustomInput from "../../components/CustomInput";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
+import { i18n } from "../../contexts/LanguageContext";
 
 type Props = RootStackScreenProps<"AddClothingScreen">;
 
@@ -20,41 +21,41 @@ export default function AddClothing(){
     const {colors} = useTheme();
     const styles = getStyles(colors);
 
-     const handleSave = () => {
+    const handleSave = () => {
         if (nombre.trim() === "" && categoria.trim() === ""
             && talla.trim() === "") {
             Alert.alert(
-                "Campos obligatorios",
-                "Por favor, ingrese los datos requeridos"
+                i18n.t("requiredFields"),
+                i18n.t("enterRequiredClothingData")
             );
             return;
         }
 
         if (nombre.trim() === "") {
             Alert.alert(
-                "Nombre requerido",
-                "Por favor, ingresa el nombre con el que quieras identificar tu prenda."
+                i18n.t("nameRequired"),
+                i18n.t("enterName")
             );
             return;
         }
 
         if (categoria.trim() === "") {
             Alert.alert(
-                "Categoria requerida",
-                "Por favor, ingresa la categoria a la que pertenece tu prenda."
+                i18n.t("categoryRequired"),
+                i18n.t("enterCategory")
             );
             return;
         }
 
         if (talla.trim() === "") {
             Alert.alert(
-                "Talla requerida",
-                "Por favor, ingresa la talla de tu prenda."
+                i18n.t("sizeRequired"),
+                i18n.t("enterSize")
             );
             return;
         }
 
-        Alert.alert("Accion realizada", "La prenda se ha agregado");
+        Alert.alert(i18n.t("actionCompleted"), i18n.t("clothingAdded"));
     };
 
     return(
@@ -66,41 +67,41 @@ export default function AddClothing(){
         <View style={styles.container}>
             <View style={styles.agregarimg}>
                 <Ionicons name={"add-circle"} size={30} color={colors.primary} style={styles.icono} />
-                <Text style={styles.texto}>Agrega la imagen de tu prenda</Text>
+                <Text style={styles.texto}>{i18n.t("addClothingImage")}</Text>
             </View>
             <View>
                 <CustomInput onChangeText={setNombre}
-                value={nombre}
-                placeholder='Nombre de la prenda'
-                obligatorio= {true}/>
+                    value={nombre}
+                    placeholder={i18n.t("clothingNamePlaceholder")}
+                    obligatorio={true}/>
 
-            <CustomInput onChangeText={setCategoria}
-                value={categoria}
-                placeholder='Categoria de la prenda'
-                obligatorio= {true}/>
-            
-            <View style={styles.inputcontainer}>
-                <CustomInput onChangeText={setPrecio}
-                    type="number"
-                    value={precio}
-                    placeholder='Precio (L.)'
-                    obligatorio= {false}/>
+                <CustomInput onChangeText={setCategoria}
+                    value={categoria}
+                    placeholder={i18n.t("categoryPlaceholder")}
+                    obligatorio={true}/>
 
-                <CustomInput onChangeText={setTalla}
-                    value={talla}
-                    placeholder='Talla'
-                    obligatorio= {true}/>
+                <View style={styles.inputcontainer}>
+                    <CustomInput onChangeText={setPrecio}
+                        type="number"
+                        value={precio}
+                        placeholder={i18n.t("pricePlaceholder")}
+                        obligatorio={false}/>
+
+                    <CustomInput onChangeText={setTalla}
+                        value={talla}
+                        placeholder={i18n.t("sizePlaceholder")}
+                        obligatorio={true}/>
+
+                </View>
+
+                <CustomInput onChangeText={setEstado}
+                    value={estado}
+                    placeholder={i18n.t("conditionPlaceholder")}
+                    obligatorio={false}/>
 
             </View>
-            
-            <CustomInput onChangeText={setEstado}
-                value={estado}
-                placeholder='Estado de la prenda'
-                obligatorio= {false}/>
 
-            </View>
-
-            <CustomButton title="Guardar prenda" onPressButton={handleSave} variant="secondary"/>
+            <CustomButton title={i18n.t("saveClothing")} onPressButton={handleSave} variant="secondary"/>
 
         </View>
 

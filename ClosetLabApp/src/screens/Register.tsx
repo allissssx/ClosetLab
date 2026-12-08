@@ -5,6 +5,7 @@ import CustomButton from "../components/CustomButton";
 import Sectiontitle from "../components/SectionTitle";
 import { useAuth } from "../contexts/AuthContext";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 
 export default function Register ({navigation} : any){
@@ -17,56 +18,56 @@ export default function Register ({navigation} : any){
     const {register} = useAuth();
     const {colors} = useTheme();
     const styles = getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
 
     const handleOnPressSignUp = async () => {
         try{
             if (email.trim() === "" && password.trim() === ""
                 && nombre.trim() === "") {
                 Alert.alert(
-                    "Campos obligatorios",
-                    "Por favor, ingrese sus datos"
+                    i18n.t("requiredFields"),
+                    i18n.t("enterData")
                 );
                 return;
             }
 
             if (email.trim() === "") {
                 Alert.alert(
-                    "Correo requerido",
-                    "Por favor, ingresa tu correo electrónico."
+                    i18n.t("emailRequired"),
+                    i18n.t("enterEmail")
                 );
                 return;
             }
 
             if (password.trim() === "") {
                 Alert.alert(
-                    "Contraseña requerida",
-                    "Por favor, ingresa tu contraseña."
+                    i18n.t("passwordRequired"),
+                    i18n.t("enterPassword")
                 );
-            return;
+                return;
             }
 
             if (nombre.trim() === "") {
                 Alert.alert(
-                    "Nombre requerido",
-                    "Por favor, ingresa tu nombre."
+                    i18n.t("nameRequired"),
+                    i18n.t("enterName")
                 );
-            return;
+                return;
             }
 
             if(!email.includes("@")){
                 Alert.alert(
-                    "Esta ingresando un correo invalido",
-                    "Por favor, ingresa un correo valido"
+                    i18n.t("invalidEmailTitle"),
+                    i18n.t("invalidEmailMessage")
                 );
             }
 
-
             if(password.length < 6){
                 Alert.alert(
-                    "Esta ingresando una contraseña muy debil",
-                    "Por favor, ingresa una contraseña adecuada"
+                    i18n.t("weakPasswordTitle"),
+                    i18n.t("weakPasswordMessage")
                 );
-                
+
                 return;
             }
             await register(email, password, nombre, apellido);
@@ -90,25 +91,25 @@ export default function Register ({navigation} : any){
                 resizeMode="cover"
                 >
         <View style={styles.container}>
-            <Sectiontitle text= "Registrarse" tipo= "Titulo"/>
+            <Sectiontitle text= {i18n.t("register")} tipo= "Titulo"/>
             
             <CustomInput  
                 onChangeText={setNombre}
                 value={nombre}
-                placeholder='Nombre'
+                placeholder={i18n.t("name")}
                 obligatorio= {true}
             />
 
             <CustomInput  
                 onChangeText={setApellido}
                 value={apellido}
-                placeholder='Apellido'
+                placeholder={i18n.t("lastname")}
             />
             
             <CustomInput  
                 onChangeText={setEmail}
                 value={email}
-                placeholder='Correo'
+                placeholder={i18n.t("email")}
                 type='email'
                 obligatorio= {true}
             />
@@ -116,22 +117,17 @@ export default function Register ({navigation} : any){
             <CustomInput  
                 onChangeText={setPassword}
                 value={password}
-                placeholder='Contraseña'
+                placeholder={i18n.t("password")}
                 type='password'
                 obligatorio= {true}
             />
 
-            <CustomInput  
-                onChangeText={setUser}
-                value={user}
-                placeholder='Nombre de usuario'
-            />
 
             <View style ={styles.buttonsContainer}>
-                <CustomButton title = "Registrarme" onPressButton={handleOnPressSignUp} />
+                <CustomButton title = {i18n.t("register")} onPressButton={handleOnPressSignUp} />
                 <View style ={styles.loginButton}>
-                    <Text style={styles.text}>¿Ya tienes una cuenta?</Text>
-                    <CustomButton title = "Iniciar Sesión" onPressButton={handleOnPressLogIn} variant='tertiary'/>
+                    <Text style={styles.text}>{i18n.t("already")}</Text>
+                    <CustomButton title = {i18n.t("login")}onPressButton={handleOnPressLogIn} variant='tertiary'/>
                 </View>
             </View>
         </View>

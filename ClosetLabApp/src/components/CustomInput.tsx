@@ -2,6 +2,7 @@ import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {View, TextInput, StyleSheet, KeyboardTypeOptions, TouchableOpacity, Text,} from "react-native";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n } from "../contexts/LanguageContext";
 
 type CustomInputTypes = "default" | "email" | "password" | "number";
 type Props = {
@@ -19,12 +20,12 @@ export default function CustomInput({onChangeText, type = "default", value, plac
     const [isSecureText, setIsSecureText] = useState(type === "password");
 
     const getError = () => {
-        if (type === "email" && !value.includes("@") && value != "") return "Correo invalido";
-        if (type === "password" && value.length < 4) return "La contraseña es debil"
+        if (type === "email" && !value.includes("@") && value != "") return i18n.t("invalid");
+        if (type === "password" && value.length < 4) return i18n.t("weak");
     }
 
     const CampoObligatorio = () => {
-        if (obligatorio) return "*Campo Obligatorio";
+        if (obligatorio) return i18n.t("required");
     }
 
     const icon: (typeof MaterialIcons)["name"] | undefined =

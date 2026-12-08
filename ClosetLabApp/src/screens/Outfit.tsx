@@ -4,11 +4,13 @@ import { clothes } from "../utils/prendas";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 
 export default function Outfit(){
     const {colors} = useTheme();
     const styles = getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
         
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
@@ -26,11 +28,11 @@ export default function Outfit(){
 
     const handleSave = () => {
         if (selectedIds.length === 0) {
-        Alert.alert("Nada seleccionado", "Seleccionar al menos una prenda");
-        return;
+            Alert.alert(i18n.t("nothingSelected"), i18n.t("selectAtLeastOne"));
+            return;
         }
 
-        Alert.alert("Accion realizada", "El conjunto está listo");
+        Alert.alert(i18n.t("actionCompleted"), i18n.t("outfitReady"));
     };
 
     return(
@@ -47,13 +49,13 @@ export default function Outfit(){
             columnWrapperStyle={styles.row}
             ListHeaderComponent={
             <View>
-                <Sectiontitle text="Crear conjunto" tipo="Titulo" />
+                <Sectiontitle text={i18n.t("outfitTitle")} tipo="Titulo" />
                 <View style={styles.preview}>
-                <Text style={styles.previewtitulo}>Vista previa</Text>
+                <Text style={styles.previewtitulo}>{i18n.t("preview")}</Text>
 
                 <ScrollView horizontal >
                     {selectedClothes.length === 0 
-                    ? (<Text style={styles.previewtext}>Selecciona prendas para comenzar</Text>) 
+                    ? (<Text style={styles.previewtext}>{i18n.t("selectClothesToStart")}</Text>) 
                     : (selectedClothes.map(item => (
                         <View key={item.id} style={styles.prendapreview}>
                         <Image source={item.image} style={styles.imagenpreview}/>
@@ -62,30 +64,30 @@ export default function Outfit(){
                     )))}
                 </ScrollView>
                 </View>
-                <Sectiontitle text="Mis prendas" tipo="Subtitulo" />
+                <Sectiontitle text={i18n.t("closetTitle")}tipo="Subtitulo" />
             </View>
             }
 
             renderItem={({ item }) => {
             const isSelected = selectedIds.includes(item.id);
 
-            return (
-                <Pressable
-                style={[styles.card, isSelected && styles.selectedcard]}
-                onPress={() => toggleClothing(item.id)}>
-                <Image source={item.image} style={styles.imagen}/>
-                <Text style={styles.cardname}> {item.name}</Text>
+                return (
+                    <Pressable
+                    style={[styles.card, isSelected && styles.selectedcard]}
+                    onPress={() => toggleClothing(item.id)}>
+                    <Image source={item.image} style={styles.imagen}/>
+                    <Text style={styles.cardname}> {item.name}</Text>
 
-                <Text style={styles.text}>
-                    {isSelected ? "Seleccionada" : "+ Agregar"}
-                </Text>
-                </Pressable>
-            );
+                    <Text style={styles.text}>
+                        {isSelected ? i18n.t("selected") : i18n.t("addItem")}
+                    </Text>
+                    </Pressable>
+                );
             }}
 
             ListFooterComponent={
                 <View style={styles.buttoncontainer}>
-                    <CustomButton title="Guardar conjunto" onPressButton={handleSave} variant="secondary"/>
+                    <CustomButton title={i18n.t("saveOutfit")} onPressButton={handleSave} variant="secondary"/>
                 </View>
             }
         />

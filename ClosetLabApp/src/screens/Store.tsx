@@ -7,6 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
+import { i18n } from "../contexts/LanguageContext";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -40,18 +41,18 @@ export default function Store({ navigation }: Props){
             resizeMode="cover">
             <View style={styles.header}>
                 <View style={styles.title}>
-                    <Sectiontitle text={"Tienda"} tipo={"Titulo"} />
+                    <Sectiontitle text={i18n.t("storeTitle")} tipo={"Titulo"} />
                     <Ionicons name={"cart"} size={30} color={colors.title} style={styles.cart} />
                 </View>
                     
-                <Sectiontitle text={"Compra, vende o intercambia prendas que ya no utilices"} tipo={"Subtitulo"} />
+                <Sectiontitle text={i18n.t("storeSubTitle")} tipo={"Subtitulo"} />
                 <View style={styles.categorias} >
-                    <CustomButton title={"Todo"} onPressButton={() => setCategoria("Todo")} variant="tertiary" />
-                    <CustomButton title={"Tops"} onPressButton={() => setCategoria("Top")} variant="tertiary" />
-                    <CustomButton title={"Bottoms"} onPressButton={() => setCategoria("Bottom")} variant="tertiary" />
-                    <CustomButton title={"Calzado"} onPressButton={() => setCategoria("Calzado")} variant="tertiary" />
-                    <CustomButton title={"Vestidos"} onPressButton={() => setCategoria("Vestido")} variant="tertiary" />
-                    <CustomButton title={"Accesorios"} onPressButton={() => setCategoria("Accesorio")} variant="tertiary" /> 
+                    <CustomButton title={i18n.t("all")} onPressButton={() => setCategoria("Todo")} variant="tertiary" />
+                    <CustomButton title={i18n.t("tops")} onPressButton={() => setCategoria("Top")} variant="tertiary" />
+                    <CustomButton title={i18n.t("bottoms")} onPressButton={() => setCategoria("Bottom")} variant="tertiary" />
+                    <CustomButton title={i18n.t("shoes")} onPressButton={() => setCategoria("Calzado")} variant="tertiary" />
+                    <CustomButton title={i18n.t("dresses")} onPressButton={() => setCategoria("Vestido")} variant="tertiary" />
+                    <CustomButton title={i18n.t("accessories")} onPressButton={() => setCategoria("Accesorio")} variant="tertiary" />
                 </View>
             </View>
 

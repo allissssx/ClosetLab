@@ -6,12 +6,14 @@ import CustomButton from "../components/CustomButton";
 import { clothes } from "../utils/prendas";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { isDefined } from "react-native-reanimated/lib/typescript/common";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 
 export default function Home({navigation} : any){
 
     const {colors, toggleTheme, isDark} = useTheme();
     const styles= getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
 
     const handleOnPressCloset = () => {
         navigation.navigate("ClosetScreen")
@@ -29,24 +31,21 @@ export default function Home({navigation} : any){
                 resizeMode="cover"
                 >
         <ScrollView style={styles.container}>
-            <Switch value={isDark} onValueChange={toggleTheme} 
-            thumbColor={isDark ? colors.primary : colors.secondary}
-            trackColor={{false: colors.primary, true: colors.secondary}}/>
 
             <View style={styles.titles}>
                 <Sectiontitle text={"ClosetLab"} tipo={"Titulo"} />
-                <Sectiontitle text={" Descubre nuevas combinaciones con lo que ya tienes"} tipo={"Subtitulo"} />
+                <Sectiontitle text={i18n.t("header")} tipo={"Subtitulo"} />
             </View>
 
             <View style={styles.carousel}>
                 <ImageCarousel images={clothes.map((item) => item.image)}/>
-                <CustomButton title={"Ver todas mis prendas"} onPressButton={handleOnPressCloset} variant="primary" />
-                <CustomButton title={"Crear conjunto"} onPressButton={handleOnPressOutfit} variant="secondary" />
+                <CustomButton title={i18n.t("allclothing")} onPressButton={handleOnPressCloset} variant="primary" />
+                <CustomButton title={i18n.t("create")} onPressButton={handleOnPressOutfit} variant="secondary" />
             </View>
 
             <View style={styles.tienda}>
-                <Text style={styles.texto}>Comparte prendas que ya no utilizas con otros usuarios o para intercambio o venta</Text>
-                <CustomButton title={"Ir a la tienda"} onPressButton={handleOnPressStore} variant="primary" />
+                <Text style={styles.texto}>{i18n.t("storetext")}</Text>
+                <CustomButton title={i18n.t("goStore")} onPressButton={handleOnPressStore} variant="primary" />
             </View>
         </ScrollView>
     </ImageBackground>

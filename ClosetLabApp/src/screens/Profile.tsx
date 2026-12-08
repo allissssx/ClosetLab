@@ -2,7 +2,7 @@ import { View, Text, ImageBackground, StyleSheet, ScrollView, Image, Switch} fro
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
-import { useLanguage } from "../contexts/LanguageContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 export default function Profile({ route }: any) {
     const { email } = route.params;
@@ -21,38 +21,37 @@ export default function Profile({ route }: any) {
                 
             <ScrollView style={styles.container}>
                 <View style={styles.header}>
-                    <Sectiontitle text={"Mi perfil"} tipo={"Titulo"}  />
+                    <Sectiontitle text={i18n.t("profile")} tipo={"Titulo"}  />
                     <Image source={require('../../assets/perfil.jpg')} style={styles.imagen}/>
-                    <CustomButton title={"Editar perfil"} onPressButton={()=>{}} variant="tertiary"/>
+                    <CustomButton title={i18n.t("edit")} onPressButton={()=>{}} variant="tertiary"/>
                 </View>
                 
                 <View style={styles.caja}>
-                    <Text style={styles.texto}>Nombre de usuario: </Text>
-                    <Text style={styles.texto}>Correo: {email}</Text>
+                    <Text style={styles.texto}>{i18n.t("email")}: {email}</Text>
                 </View>
 
                 <View>
                     <View style={styles.switchContainer} >
-                        <Text style={styles.texto} >Tema actual: {isDark? "Oscuro":"Claro"} </Text>
+                        <Text style={styles.texto} >{i18n.t("theme")}: {isDark? i18n.t("dark") :i18n.t("light")} </Text>
                         <Switch value={isDark} onValueChange={toggleTheme} 
                         thumbColor={isDark ? colors.primary : colors.secondary}
                         trackColor={{false: colors.primary, true: colors.secondary}}/>
                     </View>
 
                     <View style={styles.switchContainer} >
-                        <Text style={styles.texto}>Lenguage actual: {language==="en"? "English" : "Español"} </Text>
+                        <Text style={styles.texto}>{i18n.t("language")} {language==="en"? "English" : "Español"} </Text>
                         <Switch value={language === "en"} onValueChange={(value) => changeLanguage(value ? "en" : "es")}
                         thumbColor={isDark ? colors.primary : colors.secondary}
                         trackColor={{false: colors.primary, true: colors.secondary}}/>
                     </View>
                 </View>
 
-                <CustomButton title={"Cambiar contraseña"} onPressButton={()=>{}} variant="tertiary"/>
+                <CustomButton title={i18n.t("change")} onPressButton={()=>{}} variant="tertiary"/>
                 
             </ScrollView>
 
                 <View style={styles.boton}>
-                    <CustomButton title={"Cerrar Sesión"} onPressButton={()=>{}} variant="primary"/>
+                    <CustomButton title={i18n.t("logout")} onPressButton={()=>{}} variant="primary"/>
                 </View>
         </ImageBackground>
     );

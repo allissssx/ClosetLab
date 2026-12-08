@@ -7,6 +7,7 @@ import Store from '../screens/Store';
 import { Ionicons } from '@expo/vector-icons';
 import { TabsParamList } from '../utils/types/NavigationTypes';
 import { useTheme } from '../contexts/ThemeContext';
+import { i18n } from '../contexts/LanguageContext';
 
 
 
@@ -32,7 +33,7 @@ export default function TabNavigator({ route }: any) {
         >
 
             <Tab.Screen name="HomeScreen" component={Home} 
-                options={{ title: "Inicio",
+                options={{ title: i18n.t("home"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                         name={focused ? "home" : "home-outline"}
@@ -43,7 +44,7 @@ export default function TabNavigator({ route }: any) {
                 }}/>
 
             <Tab.Screen name="ClosetScreen" component={Closet} 
-                options={{ title: "Mi Closet",
+                options={{ title: i18n.t("closet"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                         name={focused ? "shirt" : "shirt-outline"}
@@ -54,7 +55,7 @@ export default function TabNavigator({ route }: any) {
                 }}/>
 
             <Tab.Screen name="OutfitScreen" component={Outfit}
-                options={{ title: "Crear",
+                options={{ title: i18n.t("outfit"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                         name={focused ? "sparkles" : "sparkles-outline"}
@@ -63,9 +64,9 @@ export default function TabNavigator({ route }: any) {
                         />
                     ),
                 }}/>
-            
+
             <Tab.Screen name="StoreScreen" component={Store}
-                options={{ title: "Tienda",
+                options={{ title: i18n.t("store"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                         name={focused ? "storefront" : "storefront-outline"}
@@ -76,7 +77,7 @@ export default function TabNavigator({ route }: any) {
                 }}/>
 
             <Tab.Screen name="ProfileScreen" component={Profile} initialParams={{ email: email }}
-                options={{ title: "Mi Perfil",
+                options={{ title: i18n.t("profile"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
                         name={focused ? "person" : "person-outline"}
