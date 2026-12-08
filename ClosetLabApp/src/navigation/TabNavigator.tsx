@@ -7,7 +7,7 @@ import Store from '../screens/Store';
 import { Ionicons } from '@expo/vector-icons';
 import { TabsParamList } from '../utils/types/NavigationTypes';
 import { useTheme } from '../contexts/ThemeContext';
-import { i18n } from '../contexts/LanguageContext';
+import { i18n, useLanguage } from '../contexts/LanguageContext';
 
 
 
@@ -16,6 +16,7 @@ const Tab = createBottomTabNavigator<TabsParamList>();
 export default function TabNavigator({ route }: any) {
     const { email } = route.params;
     const {colors} = useTheme();
+    const { language, changeLanguage } = useLanguage();
 
     return (
         <Tab.Navigator

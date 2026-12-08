@@ -1,7 +1,7 @@
 import { View, Image, Text, StyleSheet } from "react-native";
 import CustomButton from "./CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
-import { i18n } from "../contexts/LanguageContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 type cardProps= {
     name: string;
@@ -14,6 +14,7 @@ type cardProps= {
 export default function ClothingCard({name, categoria, image, venta=false, precio= 0}: cardProps){
     const {colors} = useTheme();
     const styles = getStyles(colors);
+    const { language, changeLanguage } = useLanguage();
 
     const formatearPrecio = (precio: number): string => {
     return `L ${precio.toFixed(2)}`;

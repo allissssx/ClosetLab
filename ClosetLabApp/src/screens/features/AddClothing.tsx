@@ -7,7 +7,7 @@ import { RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { Ionicons } from "@expo/vector-icons";
 import CustomInput from "../../components/CustomInput";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
-import { i18n } from "../../contexts/LanguageContext";
+import { i18n, useLanguage } from "../../contexts/LanguageContext";
 
 type Props = RootStackScreenProps<"AddClothingScreen">;
 
@@ -20,6 +20,8 @@ export default function AddClothing(){
     
     const {colors} = useTheme();
     const styles = getStyles(colors);
+
+    const { language, changeLanguage } = useLanguage();
 
     const handleSave = () => {
         if (nombre.trim() === "" && categoria.trim() === ""

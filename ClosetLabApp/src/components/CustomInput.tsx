@@ -2,7 +2,7 @@ import { Ionicons, MaterialIcons } from "@expo/vector-icons";
 import { useState } from "react";
 import {View, TextInput, StyleSheet, KeyboardTypeOptions, TouchableOpacity, Text,} from "react-native";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
-import { i18n } from "../contexts/LanguageContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 type CustomInputTypes = "default" | "email" | "password" | "number";
 type Props = {
@@ -15,7 +15,8 @@ type Props = {
 
 export default function CustomInput({onChangeText, type = "default", value, placeholder, obligatorio = false}: Props) {
     const {colors} = useTheme();
-        const styles = getStyles(type, colors);
+    const styles = getStyles(type, colors);
+    const { language, changeLanguage } = useLanguage();
 
     const [isSecureText, setIsSecureText] = useState(type === "password");
 

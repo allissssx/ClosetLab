@@ -7,7 +7,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
-import { i18n } from "../contexts/LanguageContext";
+import { i18n, useLanguage } from "../contexts/LanguageContext";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -18,6 +18,8 @@ export default function Store({ navigation }: Props){
 
     const {colors} = useTheme();
     const styles = getStyles(colors);
+
+    const { language, changeLanguage } = useLanguage();
 
     const prendaVenta = clothes.filter(
         (item) =>
@@ -31,9 +33,6 @@ export default function Store({ navigation }: Props){
         return item.category === categoria;
     });
     
-    
-
-
     return(
         <ImageBackground
             source={colors.backgroundSecondary}
