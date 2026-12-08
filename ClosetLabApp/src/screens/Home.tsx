@@ -7,6 +7,7 @@ import { clothes } from "../utils/prendas";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { isDefined } from "react-native-reanimated/lib/typescript/common";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
+import { useClothes } from "../contexts/ClothesContext";
 
 
 export default function Home({navigation} : any){
@@ -14,6 +15,8 @@ export default function Home({navigation} : any){
     const {colors, toggleTheme, isDark} = useTheme();
     const styles= getStyles(colors);
     const { language, changeLanguage } = useLanguage();
+    const { clothesList } = useClothes();
+    
 
     const handleOnPressCloset = () => {
         navigation.navigate("ClosetScreen")
@@ -38,7 +41,7 @@ export default function Home({navigation} : any){
             </View>
 
             <View style={styles.carousel}>
-                <ImageCarousel images={clothes.map((item) => item.image)}/>
+                <ImageCarousel images={clothesList.map((item) => item.image)}/>
                 <CustomButton title={i18n.t("allclothing")} onPressButton={handleOnPressCloset} variant="primary" />
                 <CustomButton title={i18n.t("create")} onPressButton={handleOnPressOutfit} variant="secondary" />
             </View>

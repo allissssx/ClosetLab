@@ -8,6 +8,7 @@ import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useState } from "react";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
+import { useClothes } from "../contexts/ClothesContext";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -15,15 +16,13 @@ type Props = MainTabsScreenProps<"StoreScreen">;
 export default function Store({ navigation }: Props){
 
     const [categoria, setCategoria] = useState("Todo");
-
     const {colors} = useTheme();
     const styles = getStyles(colors);
-
     const { language, changeLanguage } = useLanguage();
+    const { clothesList } = useClothes();
 
-    const prendaVenta = clothes.filter(
-        (item) =>
-        item.venta === true
+    const prendaVenta = clothesList.filter(
+        (item) => item.venta === true
     );
     
     const prendasFiltro = prendaVenta.filter((item) => {

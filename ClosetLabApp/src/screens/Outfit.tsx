@@ -5,16 +5,18 @@ import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
+import { useClothes } from "../contexts/ClothesContext";
 
 
 export default function Outfit(){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
+    const { clothesList } = useClothes();
         
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
-    const selectedClothes = clothes.filter(item =>
+    const selectedClothes = clothesList.filter(item =>
         selectedIds.includes(item.id)
     );
 
@@ -42,7 +44,7 @@ export default function Outfit(){
         resizeMode="cover"
         >
         <FlatList
-            data={clothes}
+            data={clothesList}
             numColumns={2}
             keyExtractor={item => item.id}
             contentContainerStyle={styles.container}

@@ -8,6 +8,7 @@ import { useState } from "react";
 import AddClothing from "./features/AddClothing";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
+import { useClothes } from "../contexts/ClothesContext";
 
 type Props = MainTabsScreenProps<"ClosetScreen">;
 
@@ -17,8 +18,9 @@ export default function Closet({ navigation }: Props){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
+    const { clothesList } = useClothes();
 
-    const prendasFiltro = clothes.filter((item) => {
+    const prendasFiltro = clothesList.filter((item) => {
         if (categoria === "Todo") {
             return true;
         }
