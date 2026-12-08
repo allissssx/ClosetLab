@@ -6,6 +6,7 @@ import { CormorantGaramond_400Regular, CormorantGaramond_600SemiBold, } from "@e
 import { AuthProvider } from './src/contexts/AuthContext';
 import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
 import { StatusBar } from 'react-native';
+import { LanguageProvider } from './src/contexts/LanguageContext';
 
 function AppNavigation(){
   const [fontsLoaded] = useFonts({
@@ -35,9 +36,11 @@ export default function App() {
     
   return (
     <ThemeProvider>
+      <LanguageProvider>
       <AuthProvider>
         <AppNavigation/>
       </AuthProvider>
+      </LanguageProvider>
     </ThemeProvider>
     
   );

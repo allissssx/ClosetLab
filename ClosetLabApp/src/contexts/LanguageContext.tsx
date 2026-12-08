@@ -1,10 +1,10 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { tranlations } from "../utils/translations";
+import { translations } from "../utils/translations";
 import { I18n } from "i18n-js"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { getLocales } from "expo-localization"
 
-const i18n = new I18n(tranlations);
+const i18n = new I18n(translations);
 
 i18n.defaultLocale = "es";
 i18n.enableFallback = true;
@@ -20,20 +20,22 @@ type LanguageContextType = {
 const LanguageContex = createContext<LanguageContextType | null>(null);
 
 export function LanguageProvider({ children }: {children: React.ReactNode}){
-    const [language, setLanguage] = useState<Language>("en");
+    const [language, setLanguage] = useState<Language>("es");
 
     useEffect(() => {
         const loadLanguage = async () => {
             const storedLanguage = await AsyncStorage.getItem("language");
             const deviceLanguage = getLocales()?.[0]?.languageCode;
 
-            if (storedLanguage){
-                setLanguage(storedLanguage as Language);
-                i18n.locale = storedLanguage;
-            }else{
-                setLanguage(deviceLanguage as Language);
-                i18n.locale = deviceLanguage as string;
-            }
+            const selectedLanguage: Language =
+            storedLanguage === "es" || storedLanguage === "en"
+            ? storedLanguage
+            : deviceLanguage === "en"
+                ? "en"
+                : "es";
+
+        setLanguage(selectedLanguage);
+        i18n.locale = selectedLanguage;
         };
 
         loadLanguage();
@@ -47,6 +49,13 @@ export function LanguageProvider({ children }: {children: React.ReactNode}){
 
     const clearLanguage = async () =>{
         await AsyncStorage.removeItem("language");
+
+        const deviceLanguage = getLocales()?.[0]?.languageCode;
+
+        const selectedLanguage: Language = deviceLanguage === "en" ? "en" : "es";
+
+        setLanguage(selectedLanguage);
+        i18n.locale = selectedLanguage;
     }
 
 
