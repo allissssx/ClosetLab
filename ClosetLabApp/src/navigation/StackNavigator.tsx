@@ -5,6 +5,7 @@ import ClothingDetail from '../screens/features/ClothingDetail';
 import { RootStackParamList } from '../utils/types/NavigationTypes';
 import TabNavigator from './TabNavigator';
 import AddClothing from '../screens/features/AddClothing';
+import Cart from '../screens/features/Cart';
 
 
 
@@ -42,6 +43,12 @@ export default function StackNavigator(){
             <Stack.Screen
                 name="AddClothingScreen"
                 component={AddClothing}
+                options={{headerShown: false}}
+            />
+
+            <Stack.Screen
+                name="CartScreen"
+                component={Cart}
                 options={{headerShown: false}}
             />
         </Stack.Navigator>

@@ -1,4 +1,4 @@
-import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable } from "react-native"
+import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable, Alert } from "react-native"
 import ClothingCard from "../components/ClothingCard";
 import Sectiontitle from "../components/SectionTitle";
 import { clothes } from "../utils/prendas";
@@ -9,6 +9,7 @@ import { useState } from "react";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
+import { useCart } from "../contexts/CartContext";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -20,6 +21,7 @@ export default function Store({ navigation }: Props){
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
     const { clothesList } = useClothes();
+    const { addToCart, totalItems } = useCart();
 
     const prendaVenta = clothesList.filter(
         (item) => item.venta === true
@@ -40,7 +42,16 @@ export default function Store({ navigation }: Props){
             <View style={styles.header}>
                 <View style={styles.title}>
                     <Sectiontitle text={i18n.t("storeTitle")} tipo={"Titulo"} />
-                    <Ionicons name={"cart"} size={30} color={colors.title} style={styles.cart} />
+                    <View style={styles.cart}>
+                        <Pressable onPress={() => navigation.navigate("CartScreen")}>
+                            <Ionicons name="cart" size={30} color={colors.title}/>
+                            {totalItems > 0 && (
+                            <View style={styles.cartBadge}>
+                                <Text style={styles.cartBadgeText}> {totalItems}</Text>
+                            </View>
+                            )}
+                        </Pressable>
+                    </View>
                 </View>
                     
                 <Sectiontitle text={i18n.t("storeSubTitle")} tipo={"Subtitulo"} />
@@ -69,6 +80,12 @@ export default function Store({ navigation }: Props){
                         image={item.image}
                         venta={item.venta}
                         precio={item.precio}
+                        onAddToCart={() => {addToCart(item);
+                            Alert.alert(
+                            "Producto agregado",
+                            `${item.name} se agregó al carrito.`
+                            );
+                        }}
                     />
                 </Pressable>
             )}
@@ -119,5 +136,23 @@ const getStyles = (colors: ThemeColors) =>
     },
     cardContainer: {
         width: "48%",
+    },
+    cartBadge: {
+        position: "absolute",
+        right: -8,
+        top: -6,
+        backgroundColor: "#902f2f",
+        borderRadius: 12,
+        minWidth: 19,
+        height: 19,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 4,
+    },
+
+    cartBadgeText: {
+        color: "white",
+        fontSize: 11,
+        fontWeight: "bold",
     },
 });

@@ -8,6 +8,7 @@ export type RootStackParamList ={
     TabScreen: NavigatorScreenParams<TabsParamList>;
     ClothingDetailScreen: {id: string};
     AddClothingScreen: undefined;
+    CartScreen: undefined;
 }
 
 export type TabsParamList ={
