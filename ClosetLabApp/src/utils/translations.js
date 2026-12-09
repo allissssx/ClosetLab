@@ -83,6 +83,10 @@ export const translations = {
         enterValidPrice: "Enter a valid price for the clothing item you want to sell.",
         imageRequired: "Image required",
         selectClothingPhoto: "Select a photo for your clothing item.",
+        cart: "Cart",
+        emptyCart: "Your cart is empty",
+        productAdded: "Product added",
+        addedToCart: " was added to the cart.",
     },
     es: {
         login: "Iniciar sesión",
@@ -167,6 +171,10 @@ export const translations = {
         priceRequired: "Precio requerido",
         enterValidPrice: "Ingresa un precio válido para la prenda que deseas vender.",
         imageRequired: "Imagen requerida",
-    selectClothingPhoto: "Selecciona una fotografía para tu prenda.",
+        selectClothingPhoto: "Selecciona una fotografía para tu prenda.",
+        cart: "Carrito",
+        emptyCart: "Tu carrito está vacío.",
+        productAdded: "Producto agregado",
+        addedToCart: " se agregó al carrito.",
     }
 };

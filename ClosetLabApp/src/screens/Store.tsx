@@ -82,8 +82,8 @@ export default function Store({ navigation }: Props){
                         precio={item.precio}
                         onAddToCart={() => {addToCart(item);
                             Alert.alert(
-                            "Producto agregado",
-                            `${item.name} se agregó al carrito.`
+                            i18n.t("productAdded"),
+                            `${item.name}` + i18n.t("addedToCart")
                             );
                         }}
                     />
