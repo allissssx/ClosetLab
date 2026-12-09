@@ -87,6 +87,7 @@ export const translations = {
         emptyCart: "Your cart is empty",
         productAdded: "Product added",
         addedToCart: " was added to the cart.",
+        allOutfits: "View all my outfits",
     },
     es: {
         login: "Iniciar sesión",
@@ -176,5 +177,6 @@ export const translations = {
         emptyCart: "Tu carrito está vacío.",
         productAdded: "Producto agregado",
         addedToCart: " se agregó al carrito.",
+        allOutfits: "Ver todos mis conjuntos",
     }
 };

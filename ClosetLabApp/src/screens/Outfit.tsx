@@ -6,9 +6,11 @@ import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
+import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 
+type Props = MainTabsScreenProps<"OutfitScreen">;
 
-export default function Outfit(){
+export default function Outfit({ navigation }: Props){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
@@ -66,6 +68,12 @@ export default function Outfit(){
                     )))}
                 </ScrollView>
                 </View>
+                <View style={styles.boton}>
+                    <CustomButton title={i18n.t("allOutfits")} 
+                    onPressButton={() => navigation.navigate("SavedOutfitsScreen")} 
+                    variant="tertiary"/>
+                </View>
+
                 <Sectiontitle text={i18n.t("closetTitle")}tipo="Subtitulo" />
             </View>
             }
@@ -115,7 +123,7 @@ const getStyles = (colors: ThemeColors) =>
         backgroundColor: colors.secondary,
         padding: 15,
         borderRadius: 15,
-        marginVertical: 18,
+        marginTop: 18,
         minHeight: 150,
     },
 
@@ -187,5 +195,9 @@ const getStyles = (colors: ThemeColors) =>
     
     buttoncontainer:{
         alignItems: 'center'
+    },
+    boton:{ 
+        alignItems: 'flex-end',
+        marginBottom: 18
     }
 });

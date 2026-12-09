@@ -6,6 +6,7 @@ import { RootStackParamList } from '../utils/types/NavigationTypes';
 import TabNavigator from './TabNavigator';
 import AddClothing from '../screens/features/AddClothing';
 import Cart from '../screens/features/Cart';
+import SavedOutfits from '../screens/features/SavedOutfits';
 
 
 
@@ -49,6 +50,12 @@ export default function StackNavigator(){
             <Stack.Screen
                 name="CartScreen"
                 component={Cart}
+                options={{headerShown: false}}
+            />
+
+            <Stack.Screen
+                name="SavedOutfitsScreen"
+                component={SavedOutfits}
                 options={{headerShown: false}}
             />
         </Stack.Navigator>
