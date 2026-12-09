@@ -9,9 +9,10 @@ type cardProps= {
     image: any;
     venta?: boolean;
     precio?: number;
+    onAddToCart?: () => void;
 }
 
-export default function ClothingCard({name, categoria, image, venta=false, precio= 0}: cardProps){
+export default function ClothingCard({name, categoria, image, venta=false, precio= 0, onAddToCart,}: cardProps){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
@@ -26,7 +27,7 @@ export default function ClothingCard({name, categoria, image, venta=false, preci
             <Text style={styles.categ}>{categoria}</Text>
             {venta &&(
                 <View>
-                    <CustomButton title={i18n.t("addCart")} onPressButton={()=> {}} variant="tertiary" />
+                    <CustomButton title={i18n.t("addCart")} onPressButton={onAddToCart ?? (() => {})} variant="tertiary" />
                     <Text style={styles.precio} >{formatearPrecio(precio)} </Text>
                 </View>
                 
