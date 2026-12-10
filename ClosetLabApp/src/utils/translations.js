@@ -88,6 +88,15 @@ export const translations = {
         productAdded: "Product added",
         addedToCart: " was added to the cart.",
         allOutfits: "View all my outfits",
+        selectCategory: "Select a category",
+        deleteOutfit: "Delete outfit",
+        confirmDeleteOutfit: "Are you sure you want to delete this outfit?",
+        cancel: "Cancel",
+        delete: "Delete",
+        noSavedOutfits: "You don't have any saved outfits yet.",
+        goToOutfit: "Go to Outfit, select some clothes, and save your first outfit.",
+        items: "items",
+
     },
     es: {
         login: "Iniciar sesión",
@@ -178,5 +187,13 @@ export const translations = {
         productAdded: "Producto agregado",
         addedToCart: " se agregó al carrito.",
         allOutfits: "Ver todos mis conjuntos",
+        selectCategory: "Selecciona una categoría",
+        deleteOutfit: "Eliminar conjunto",
+        confirmDeleteOutfit: "¿Estás seguro de que deseas eliminar este conjunto?",
+        cancel: "Cancelar",
+        delete: "Eliminar",
+        noSavedOutfits: "Todavía no tienes conjuntos guardados.",
+        goToOutfit: "Ve a Outfit, selecciona prendas y guarda tu primer conjunto.",
+        items: "prendas",
     }
 };

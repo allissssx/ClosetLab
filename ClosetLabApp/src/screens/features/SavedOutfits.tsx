@@ -3,7 +3,7 @@ import { MainTabsScreenProps, RootStackParamList, RootStackScreenProps } from ".
 import { clothes } from "../../utils/prendas";
 import Sectiontitle from "../../components/SectionTitle";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
-import { useLanguage } from "../../contexts/LanguageContext";
+import { i18n, useLanguage } from "../../contexts/LanguageContext";
 import { useClothes } from "../../contexts/ClothesContext";
 import { useOutfits } from "../../contexts/OutfitContext";
 import CustomButton from "../../components/CustomButton";
@@ -27,19 +27,19 @@ export default function SavedOutfits(){
 
     const handleDelete = (id: string) => {
         Alert.alert(
-        "Eliminar conjunto",
-        "¿Estás seguro de que deseas eliminar este conjunto?",
-        [
-            {
-                text: "Cancelar",
-                style: "cancel",
-            },
-            {
-                text: "Eliminar",
-                style: "destructive",
-                onPress: () => removeOutfit(id),
-            },
-        ]
+            i18n.t("deleteOutfit"),
+            i18n.t("confirmDeleteOutfit"),
+            [
+                {
+                    text: i18n.t("cancel"),
+                    style: "cancel",
+                },
+                {
+                    text: i18n.t("delete"),
+                    style: "destructive",
+                    onPress: () => removeOutfit(id),
+                },
+            ]
         );
     };
 
@@ -56,16 +56,17 @@ export default function SavedOutfits(){
                 keyExtractor={item => item.id}
                 ListEmptyComponent={
                 <View style={styles.emptyContainer}>
-                    <Text style={styles.emptyTitle}> Todavía no tienes conjuntos guardados.</Text>
-                    <Text style={styles.emptyText}> Ve a Outfit, selecciona prendas y guarda tu primer conjunto.</Text>
+                    <Text style={styles.emptyTitle}>{i18n.t("noSavedOutfits")}</Text>
+                    <Text style={styles.emptyText}>{i18n.t("goToOutfit")} </Text>
+
                 </View>
                 }
                 renderItem={({ item }) => (
                 <View style={styles.outfitCard}>
-                    <View style={styles.outfitHeader}>
-                    <Text style={styles.outfitName}> {item.name} </Text>
-                    <Text style={styles.quantity}> {item.clothes.length} prendas </Text>
-                    </View>
+                        <View style={styles.outfitHeader}>
+                            <Text style={styles.outfitName}>{item.name}</Text>
+                            <Text style={styles.quantity}>{item.clothes.length} {i18n.t("items")} </Text>
+                        </View>
 
                     <ScrollView
                     horizontal

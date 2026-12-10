@@ -10,6 +10,8 @@ import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
 import { i18n, useLanguage } from "../../contexts/LanguageContext";
 import { useClothes } from "../../contexts/ClothesContext";
 import * as ImagePicker from "expo-image-picker";
+import CustomDropdown from "../../components/CustomDropdown";
+
 
 type Props = RootStackScreenProps<"AddClothingScreen">;
 
@@ -49,6 +51,14 @@ const handlePickImage = async () => {
         setImage(result.assets[0].uri);
     }
     };
+
+    const categorias = [
+            { label: i18n.t("tops"), value: "top" },
+            { label: i18n.t("bottoms"), value: "bottom" },
+            { label: i18n.t("shoes"), value: "shoes" },
+            { label: i18n.t("dresses"), value: "dress" },
+            { label: i18n.t("accessories"), value: "accessory" }
+        ];
 
 
     const handleSave = () => {
@@ -164,10 +174,13 @@ const handlePickImage = async () => {
                     placeholder={i18n.t("clothingNamePlaceholder")}
                     obligatorio={true}/>
 
-                <CustomInput onChangeText={setCategoria}
+                <CustomDropdown
+                    options={categorias}
                     value={categoria}
-                    placeholder={i18n.t("categoryPlaceholder")}
-                    obligatorio={true}/>
+                    onSelect={setCategoria}
+                    placeholder={i18n.t("selectCategory")}
+                    obligatorio
+                />
 
                 <View style={styles.inputcontainer}>
                     <CustomInput onChangeText={setEstado}
@@ -273,5 +286,11 @@ const getStyles = (colors: ThemeColors) =>
         height: "100%",
         borderRadius: 5,
     },
+    picker:{
+        fontFamily: 'CormorantGaramond_600SemiBold',
+        fontSize: 15,
+        color: colors.textSecondary,
+        
+    }
 
 });
