@@ -22,6 +22,6 @@ export const darkColors={
     secondary: "#333230",
     tertiary: "#b7b4ae",
     input: "#aeb0b7",
-    text: "#7c2c30",
+    text: "#903136",
     textSecondary: "#b7b4ae"
 }

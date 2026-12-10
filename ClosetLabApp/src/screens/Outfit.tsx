@@ -7,6 +7,7 @@ import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
+import { useOutfits } from "../contexts/OutfitContext";
 
 type Props = MainTabsScreenProps<"OutfitScreen">;
 
@@ -15,6 +16,7 @@ export default function Outfit({ navigation }: Props){
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
     const { clothesList } = useClothes();
+    const { addOutfit } = useOutfits();
         
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
 
@@ -32,11 +34,20 @@ export default function Outfit({ navigation }: Props){
 
     const handleSave = () => {
         if (selectedIds.length === 0) {
-            Alert.alert(i18n.t("nothingSelected"), i18n.t("selectAtLeastOne"));
+            Alert.alert(
+                i18n.t("nothingSelected"), 
+                i18n.t("selectAtLeastOne")
+            );
             return;
         }
+        addOutfit(selectedIds);
 
-        Alert.alert(i18n.t("actionCompleted"), i18n.t("outfitReady"));
+        setSelectedIds([]);
+
+        Alert.alert(
+            i18n.t("actionCompleted"), 
+            i18n.t("outfitReady")
+        );
     };
 
     return(
