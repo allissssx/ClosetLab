@@ -19,9 +19,9 @@ export default function Register ({navigation} : any){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-
+ 
     const handleOnPressSignUp = async () => {
-        try{
+        try {
             if (email.trim() === "" && password.trim() === ""
                 && nombre.trim() === "") {
                 Alert.alert(
@@ -60,6 +60,7 @@ export default function Register ({navigation} : any){
                     i18n.t("invalidEmailTitle"),
                     i18n.t("invalidEmailMessage")
                 );
+                return;
             }
 
             if(password.length < 6){
@@ -67,16 +68,22 @@ export default function Register ({navigation} : any){
                     i18n.t("weakPasswordTitle"),
                     i18n.t("weakPasswordMessage")
                 );
-
                 return;
             }
-            await register(email, password, nombre, apellido);
-            navigation.navigate("LoginScreen");
-
-        }catch(error: any){
-            console.log("error al registrarse", error.message)
-        }
         
+            await register(email, password, nombre, apellido);
+
+            Alert.alert(
+                "Registro exitoso",
+                "Tu cuenta ha sido creada correctamente."
+            );
+
+        } catch (error: any) {
+            Alert.alert(
+                "Error al registrarse",
+                error.message || "No fue posible crear tu cuenta."
+            );
+        }
     };
 
     const handleOnPressLogIn = () => {

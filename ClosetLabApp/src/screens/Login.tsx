@@ -52,10 +52,14 @@ export default function Login ({navigation} : any){
 
                 return;
             }
+
             await login(email, password);
-            navigation.navigate("TabScreen", {email});
+
         }catch(error: any){
-            console.log("error al iniciar sesion", error.message)
+            Alert.alert(
+                "Error al iniciar sesión",
+                error.message || "No fue posible iniciar sesión."
+            );
         }
         
     };

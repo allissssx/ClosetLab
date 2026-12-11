@@ -1,16 +1,29 @@
-import { View, Text, ImageBackground, StyleSheet, ScrollView, Image, Switch} from "react-native";
+import { View, Text, ImageBackground, StyleSheet, ScrollView, Image, Switch, Alert} from "react-native";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
+import { useAuth } from "../contexts/AuthContext";
 
-export default function Profile({ route }: any) {
-    const { email } = route.params;
+
+export default function Profile() {
 
     const {colors, toggleTheme, isDark} = useTheme();
     const styles= getStyles(colors);
-    
     const { language, changeLanguage } = useLanguage();
+    const { logout, user } = useAuth();
+    
+
+    const handleLogout = async () => {
+    try {
+        await logout();
+    } catch (error: any) {
+        Alert.alert(
+            "Error",
+            error.message || "No fue posible cerrar sesión."
+        );
+    }
+    };
 
     return (
         
@@ -27,7 +40,7 @@ export default function Profile({ route }: any) {
                 </View>
                 
                 <View style={styles.caja}>
-                    <Text style={styles.texto}>{i18n.t("email")}: {email}</Text>
+                    <Text style={styles.texto}>{i18n.t("email")}: {user?.email}</Text>
                 </View>
 
                 <View>
@@ -51,7 +64,7 @@ export default function Profile({ route }: any) {
             </ScrollView>
 
                 <View style={styles.boton}>
-                    <CustomButton title={i18n.t("logout")} onPressButton={()=>{}} variant="primary"/>
+                    <CustomButton title={i18n.t("logout")} onPressButton={handleLogout} variant="primary"/>
                 </View>
         </ImageBackground>
     );

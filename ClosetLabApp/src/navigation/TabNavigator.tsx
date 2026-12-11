@@ -13,8 +13,8 @@ import { i18n, useLanguage } from '../contexts/LanguageContext';
 
 const Tab = createBottomTabNavigator<TabsParamList>();
 
-export default function TabNavigator({ route }: any) {
-    const { email } = route.params;
+export default function TabNavigator() {
+;
     const {colors} = useTheme();
     const { language, changeLanguage } = useLanguage();
 
@@ -77,7 +77,7 @@ export default function TabNavigator({ route }: any) {
                     ),
                 }}/>
 
-            <Tab.Screen name="ProfileScreen" component={Profile} initialParams={{ email: email }}
+            <Tab.Screen name="ProfileScreen" component={Profile} 
                 options={{ title: i18n.t("profile"),
                     tabBarIcon: ({ color, size, focused }) => (
                         <Ionicons
