@@ -22,7 +22,7 @@ export default function ClothingCard({name, categoria, image, venta=false, preci
     };
     return(
         <View style={styles.container}>
-            <Image source={image} style={styles.imagen}/>
+            <Image source={{ uri: image }} style={styles.imagen}/>
             <Text style={styles.nombre}>{name}</Text>
             <Text style={styles.categ}>{categoria}</Text>
             {venta &&(

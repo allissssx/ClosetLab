@@ -1,67 +1,103 @@
 import { useState } from "react";
 import { View,Text, Alert, ImageBackground, FlatList, ScrollView, Image, Pressable, StyleSheet, Switch } from "react-native"
-import { categorias, clothes } from "../../utils/prendas";
-import Sectiontitle from "../../components/SectionTitle";
 import CustomButton from "../../components/CustomButton";
 import { RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { Ionicons } from "@expo/vector-icons";
 import CustomInput from "../../components/CustomInput";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
 import { i18n, useLanguage } from "../../contexts/LanguageContext";
-import { useClothes } from "../../contexts/ClothesContext";
 import * as ImagePicker from "expo-image-picker";
 import CustomDropdown from "../../components/CustomDropdown";
+import { ClothingCategory, NewClothingInput } from "../../utils/types/Clothing";
+import { supabase } from "../../lib/supabase";
+import * as FileSystem from "expo-file-system/legacy";
+import { decode } from "base64-arraybuffer";
 
 
 type Props = RootStackScreenProps<"AddClothingScreen">;
 
-export default function AddClothing(){
+export default function AddClothing({ navigation }: Props){
     const [nombre, setNombre] = useState("");
-    const [categoria, setCategoria] = useState("");
+    const [categoria, setCategoria] = useState<ClothingCategory | "">("");
     const [precio, setPrecio] = useState("");
     const [talla, setTalla] = useState("");
     const [estado, setEstado] = useState("");
     const [venta, setVenta] = useState(false);    
     const {colors} = useTheme();
     const styles = getStyles(colors);
-    const { addClothing } = useClothes();
     const { language, changeLanguage } = useLanguage();
     const [image, setImage] = useState<string | null>(null);
 
 
-const handlePickImage = async () => {
-    const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    const handlePickImage = async () => {
+        const permissionResult =
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
 
-    if (!permissionResult.granted) {
-        Alert.alert(
-        "Permiso necesario",
-        "Necesitamos permiso para acceder a tu galería."
-        );
-        return;
-    }
+        if (!permissionResult.granted) {
+            Alert.alert("Permiso necesario", "Necesitamos acceso a tu galería.");
+            return;
+        }
 
-    const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ["images"],
-        allowsEditing: true,
-        aspect: [3, 4],
-        quality: 0.8,
-    });
+        const result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ["images"],
+            allowsEditing: true,
+            aspect: [3, 4],
+            quality: 0.8,
+        });
 
-    if (!result.canceled) {
-        setImage(result.assets[0].uri);
-    }
+        if (!result.canceled) {
+            console.log("Imagen seleccionada:", result.assets[0]);
+            console.log("URI seleccionada:", result.assets[0].uri);
+
+            setImage(result.assets[0].uri);
+        }
+    };
+
+    const uploadImage = async (uri: string, userId: string) => {
+        try {
+            const base64 = await FileSystem.readAsStringAsync(uri, {
+            encoding: FileSystem.EncodingType.Base64,
+            });
+
+            if (!base64) {
+            throw new Error("No se pudo leer el archivo");
+            }
+
+            const arrayBuffer = decode(base64);
+
+            console.log("Tamaño de imagen:", arrayBuffer.byteLength);
+
+            const filePath = `${userId}/${Date.now()}.jpg`;
+
+            const { error } = await supabase.storage.from("clothing-images").upload(filePath, arrayBuffer, {
+                contentType: "image/jpeg",
+                upsert: false,
+            });
+
+            if (error) {throw error}
+
+            const { data } = supabase.storage.from("clothing-images").getPublicUrl(filePath);
+
+            console.log("Imagen subida:", data.publicUrl);
+
+            return data.publicUrl;
+
+        } catch (error) {
+            console.log("Error al subir imagen:", error);
+            return null;
+        }
     };
 
     const categorias = [
-            { label: i18n.t("tops"), value: "top" },
-            { label: i18n.t("bottoms"), value: "bottom" },
-            { label: i18n.t("shoes"), value: "shoes" },
-            { label: i18n.t("dresses"), value: "dress" },
-            { label: i18n.t("accessories"), value: "accessory" }
-        ];
+        { label: i18n.t("tops"), value: "Top" },
+        { label: i18n.t("bottoms"), value: "Bottom" },
+        { label: i18n.t("shoes"), value: "Calzado" },
+        { label: i18n.t("dresses"), value: "Vestido" },
+        { label: i18n.t("accessories"), value: "Accesorio" }
+    ];
 
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (!image) {
             Alert.alert(
                 i18n.t("imageRequired"),
@@ -95,7 +131,7 @@ const handlePickImage = async () => {
             return;
         }
 
-        const categoriasValidas = [
+        const categoriasValidas: ClothingCategory[] = [
             "Top",
             "Bottom",
             "Calzado",
@@ -103,7 +139,7 @@ const handlePickImage = async () => {
             "Vestido"
         ];
 
-        if (!categoriasValidas.includes(categoria.trim())) {
+        if (!categoriasValidas.includes(categoria as ClothingCategory)) {
             Alert.alert(
                 i18n.t("invalidCategory"),
                 i18n.t("selectValidCategory")
@@ -127,15 +163,38 @@ const handlePickImage = async () => {
             return;
         }
 
-        addClothing({
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+        if (userError || !user) {
+            Alert.alert("Error", "No se pudo identificar al usuario autenticado.");
+            return;
+        }
+
+        const imageUrl = await uploadImage(image, user.id);
+        if (!imageUrl) {
+            Alert.alert("Error", "No se pudo subir la imagen.");
+            return;
+        }
+
+        const newClothing : NewClothingInput={
+            user_id: user.id,
             name: nombre.trim(),
-            category: categoria.trim() as categorias,
-            image: { uri: image },
-            venta: venta,
-            precio: venta ? Number(precio) : undefined,
+            category: categoria as ClothingCategory,
+            image: imageUrl,
             talla: talla.trim(),
-            estado: estado.trim() || undefined
-        });
+            estado: estado.trim(),
+            venta: venta,
+            precio: venta ? Number(precio) : null,
+        }
+
+        const { error } = await supabase.from("clothing").insert(newClothing);
+
+        if (error) {
+            console.log("Error al guardar clothing:", error.message);
+            return;
+        }
+
+        navigation.goBack();
 
 
         Alert.alert(i18n.t("actionCompleted"), i18n.t("clothingAdded"));
@@ -177,7 +236,7 @@ const handlePickImage = async () => {
                 <CustomDropdown
                     options={categorias}
                     value={categoria}
-                    onSelect={setCategoria}
+                    onSelect={(value) => setCategoria(value as ClothingCategory)}
                     placeholder={i18n.t("selectCategory")}
                     obligatorio
                 />
