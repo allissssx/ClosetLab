@@ -3,14 +3,13 @@ import { View, Image, StyleSheet, ImageSourcePropType, Dimensions, FlatList } fr
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 
 type ImageCarouselProps = {
-    images: ImageSourcePropType[];
+    images: string[];
 };
-
 
 export default function ImageCarousel({images}: ImageCarouselProps){
 
     const [currentIndex, setCurrentIndex] = useState(0);
-    const flatListRef = useRef<FlatList<ImageSourcePropType>>(null);
+    const flatListRef = useRef<FlatList<string>>(null);
 
     const {colors} = useTheme();
     const styles = getStyles(colors);
@@ -39,7 +38,7 @@ export default function ImageCarousel({images}: ImageCarouselProps){
                 setCurrentIndex(index);
             }}
             renderItem={({ item }) => (
-                <Image source={item} style={styles.image} />
+                <Image source={{ uri: item }} style={styles.image} />
             )}
             />
 

@@ -1,13 +1,13 @@
 import { View,Text, StyleSheet, ScrollView, ImageBackground, Switch } from "react-native"
-import ClothingCard from "../components/ClothingCard"
 import ImageCarousel from "../components/ImageCarousel";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
-import { clothes } from "../utils/prendas";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
-import { isDefined } from "react-native-reanimated/lib/typescript/common";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
-import { useClothes } from "../contexts/ClothesContext";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useState } from "react";
+import { Clothing } from "../utils/types/Clothing";
+import { supabase } from "../lib/supabase";
 
 
 export default function Home({navigation} : any){
@@ -15,7 +15,32 @@ export default function Home({navigation} : any){
     const {colors, toggleTheme, isDark} = useTheme();
     const styles= getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-    const { clothesList } = useClothes();
+    const [images, setImages] = useState<string[]>([]);
+    
+    const getClothes = async () => {
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            console.log("Error al obtener usuario:", userError?.message);
+            return;
+        }
+
+        const { data, error } = await supabase.from("clothing").select("image").eq("user_id", user.id);
+
+        if (error) {
+            console.log("Error al obtener imágenes:", error.message);
+        } else {
+            const imageList = data.map((item) => item.image);
+            setImages(imageList);
+        }
+    };
+    
+    useFocusEffect(
+        useCallback(() => {
+            getClothes();
+        }, [])
+    );
     
 
     const handleOnPressCloset = () => {
@@ -41,7 +66,7 @@ export default function Home({navigation} : any){
             </View>
 
             <View style={styles.carousel}>
-                <ImageCarousel images={clothesList.map((item) => item.image)}/>
+                <ImageCarousel images={images} />
                 <CustomButton title={i18n.t("allclothing")} onPressButton={handleOnPressCloset} variant="primary" />
                 <CustomButton title={i18n.t("create")} onPressButton={handleOnPressOutfit} variant="secondary" />
             </View>
