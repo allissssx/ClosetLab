@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { View,Text, Alert, ImageBackground, FlatList, ScrollView, Image, Pressable, StyleSheet } from "react-native"
+import { useCallback, useState } from "react";
+import { View,Text, Alert, ImageBackground, FlatList, ScrollView, Image, Pressable, StyleSheet, ActivityIndicator } from "react-native"
 import { clothes } from "../utils/prendas";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
@@ -8,6 +8,10 @@ import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useOutfits } from "../contexts/OutfitContext";
+import { Clothing } from "../utils/types/Clothing";
+import { useFocusEffect } from "@react-navigation/native";
+import { supabase } from "../lib/supabase";
+import CustomInput from "../components/CustomInput";
 
 type Props = MainTabsScreenProps<"OutfitScreen">;
 
@@ -15,10 +19,37 @@ export default function Outfit({ navigation }: Props){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-    const { clothesList } = useClothes();
-    const { addOutfit } = useOutfits();
-        
+    const [outfitName, setOutfitName] = useState("");
     const [selectedIds, setSelectedIds] = useState<string[]>([]);
+    const [clothesList, setClothesList] = useState<Clothing[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    const getClothes = async () => {
+        setLoading(true);
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            console.log("Error al obtener usuario:", userError?.message);
+            return;
+        }
+    
+        const { data, error } = await supabase.from("clothing").select("*").eq("user_id", user.id);
+    
+        if (error) {
+            console.log("Error al obtener clothing:", error.message);
+        } else {
+            console.log("Prendas obtenidas:", data);
+            setClothesList(data as Clothing[]);
+        }
+        setLoading(false);
+    };
+    
+    useFocusEffect(
+        useCallback(() => {
+            getClothes();
+        }, [])
+    );
 
     const selectedClothes = clothesList.filter(item =>
         selectedIds.includes(item.id)
@@ -32,20 +63,50 @@ export default function Outfit({ navigation }: Props){
         );
     };
 
-    const handleSave = () => {
+    const handleSave = async () => {
         if (selectedIds.length === 0) {
             Alert.alert(
-                i18n.t("nothingSelected"), 
+                i18n.t("nothingSelected"),
                 i18n.t("selectAtLeastOne")
             );
             return;
         }
-        addOutfit(selectedIds);
+
+        if (!outfitName.trim()) {
+            Alert.alert(
+                i18n.t("error"),
+                i18n.t("outfitNameRequired")
+            );
+            return;
+        }
+
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            Alert.alert("Error", "No se pudo obtener el usuario.");
+            return;
+        }
+
+        const { error } = await supabase.from("outfits")
+            .insert({
+                user_id: user.id,
+                name: outfitName.trim(),
+                clothes: selectedIds
+            });
+
+        if (error) {
+            console.log("Error al guardar conjunto:", error.message);
+
+            Alert.alert("Error", error.message);
+            return;
+        }
 
         setSelectedIds([]);
+        setOutfitName("");
 
         Alert.alert(
-            i18n.t("actionCompleted"), 
+            i18n.t("actionCompleted"),
             i18n.t("outfitReady")
         );
     };
@@ -56,6 +117,12 @@ export default function Outfit({ navigation }: Props){
         style={styles.background}
         resizeMode="cover"
         >
+        {loading ? (
+        <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={colors.secondary}/>
+        </View>
+        ) : (
+        <>   
         <FlatList
             data={clothesList}
             numColumns={2}
@@ -73,12 +140,18 @@ export default function Outfit({ navigation }: Props){
                     ? (<Text style={styles.previewtext}>{i18n.t("selectClothesToStart")}</Text>) 
                     : (selectedClothes.map(item => (
                         <View key={item.id} style={styles.prendapreview}>
-                        <Image source={item.image} style={styles.imagenpreview}/>
+                        <Image source={{ uri: item.image }} style={styles.imagenpreview}/>
                         <Text style={styles.text} >{item.name}</Text>
                         </View>
                     )))}
                 </ScrollView>
                 </View>
+                <View style={styles.text}>
+                    <Text style={styles.text}>{i18n.t("outfitName")}</Text>
+                    <CustomInput type="default" placeholder={i18n.t("outfitNamePlaceholder")} value={outfitName}
+                        onChangeText={setOutfitName} obligatorio={true}/>
+                </View>
+
                 <View style={styles.boton}>
                     <CustomButton title={i18n.t("allOutfits")} 
                     onPressButton={() => navigation.navigate("SavedOutfitsScreen")} 
@@ -96,7 +169,7 @@ export default function Outfit({ navigation }: Props){
                     <Pressable
                     style={[styles.card, isSelected && styles.selectedcard]}
                     onPress={() => toggleClothing(item.id)}>
-                    <Image source={item.image} style={styles.imagen}/>
+                    <Image source={{ uri: item.image }} style={styles.imagen}/>
                     <Text style={styles.cardname}> {item.name}</Text>
 
                     <Text style={styles.text}>
@@ -112,6 +185,8 @@ export default function Outfit({ navigation }: Props){
                 </View>
             }
         />
+        </>
+        )}
         </ImageBackground>
         
     )
@@ -210,5 +285,11 @@ const getStyles = (colors: ThemeColors) =>
     boton:{ 
         alignItems: 'flex-end',
         marginBottom: 18
-    }
+    },
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
+    },
 });

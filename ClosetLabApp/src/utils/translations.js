@@ -74,6 +74,8 @@ export const translations = {
         categoryPlaceholder: "Clothing category",
         pricePlaceholder: "Price (L.)",
         sizePlaceholder: "Size",
+        myOutfits: "My outfits",
+        outfitDeleted: "The outfit was successfully deleted.",
         conditionPlaceholder: "Clothing condition",
         saveClothing: "Save clothing item",
         putForSale: "Put for sale",
@@ -96,6 +98,9 @@ export const translations = {
         noSavedOutfits: "You don't have any saved outfits yet.",
         goToOutfit: "Go to Outfit, select some clothes, and save your first outfit.",
         items: "items",
+        outfitName: "Outfit name",
+        outfitNamePlaceholder: "E.g. Casual look",
+        outfitNameRequired: "You must enter a name for the outfit."
 
     },
     es: {
@@ -157,6 +162,8 @@ export const translations = {
         nothingSelected: "Nada seleccionado",
         selectAtLeastOne: "Seleccionar al menos una prenda",
         actionCompleted: "Acción realizada",
+        myOutfits: "Mis conjuntos",
+        outfitDeleted: "El conjunto se eliminó correctamente.",
         outfitReady: "El conjunto está listo",
         preview: "Vista previa",
         selectClothesToStart: "Selecciona prendas para comenzar",
@@ -195,5 +202,8 @@ export const translations = {
         noSavedOutfits: "Todavía no tienes conjuntos guardados.",
         goToOutfit: "Ve a Outfit, selecciona prendas y guarda tu primer conjunto.",
         items: "prendas",
+        outfitName: "Nombre del conjunto",
+        outfitNamePlaceholder: "Ej. Look casual",
+        outfitNameRequired: "Debes ingresar un nombre para el conjunto."
     }
 };

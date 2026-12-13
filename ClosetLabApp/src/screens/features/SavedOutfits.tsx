@@ -1,29 +1,84 @@
-import { View,Text, Image, StyleSheet, ImageBackground, Alert, FlatList, ScrollView } from "react-native"
+import { View,Text, Image, StyleSheet, ImageBackground, Alert, FlatList, ScrollView, ActivityIndicator } from "react-native"
 import { MainTabsScreenProps, RootStackParamList, RootStackScreenProps } from "../../utils/types/NavigationTypes";
-import { clothes } from "../../utils/prendas";
 import Sectiontitle from "../../components/SectionTitle";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
 import { i18n, useLanguage } from "../../contexts/LanguageContext";
-import { useClothes } from "../../contexts/ClothesContext";
-import { useOutfits } from "../../contexts/OutfitContext";
 import CustomButton from "../../components/CustomButton";
+import { Outfit } from "../../utils/types/Outfits";
+import { Clothing } from "../../utils/types/Clothing";
+import { useCallback, useState } from "react";
+import { supabase } from "../../lib/supabase";
+import { useFocusEffect } from "@react-navigation/native";
 
 type Props = RootStackScreenProps<"SavedOutfitsScreen">;
 
+type OutfitWithClothes = Outfit & {
+    clothesDetails: Clothing[];
+};
 
 export default function SavedOutfits(){
 
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-    const { savedOutfits, removeOutfit } = useOutfits();
-    const { clothesList } = useClothes();
+    const [savedOutfits, setSavedOutfits] = useState<OutfitWithClothes[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    const outfitsWithClothes = savedOutfits.map(outfit => ({
-        ...outfit, clothes: clothesList.filter(item =>
-            outfit.clothingIds.includes(item.id)
-        ),
-    }));
+    const getOutfits = async () => {
+        setLoading(true);
+
+        try {
+            const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+            if (userError || !user) {
+                console.log("Error al obtener usuario:", userError?.message);
+                return;
+            }
+
+            const { data: outfits, error: outfitsError } = await supabase
+                .from("outfits").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+
+            if (outfitsError) {
+                console.log("Error al obtener conjuntos:", outfitsError.message);
+                return;
+            }
+
+            if (!outfits || outfits.length === 0) {
+                setSavedOutfits([]);
+                return;
+            }
+
+            const clothingIds = [...new Set(outfits.flatMap(outfit => outfit.clothes))];
+
+            const { data: clothes, error: clothesError } = await supabase
+                .from("clothing").select("*").eq("user_id", user.id).in("id", clothingIds);
+
+            if (clothesError) {
+                console.log("Error al obtener prendas:", clothesError.message);
+                return;
+            }
+
+            const outfitsWithClothes = outfits.map(outfit => ({
+                ...outfit,
+                clothesDetails: (clothes ?? []).filter(clothing =>
+                    outfit.clothes.includes(clothing.id)
+                )
+            }));
+
+            setSavedOutfits(outfitsWithClothes as OutfitWithClothes[]);
+
+        } catch (error) {
+            console.log("Error inesperado:", error);
+        } 
+        
+        setLoading(false);
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            getOutfits();
+        }, [])
+    );
 
     const handleDelete = (id: string) => {
         Alert.alert(
@@ -32,14 +87,33 @@ export default function SavedOutfits(){
             [
                 {
                     text: i18n.t("cancel"),
-                    style: "cancel",
+                    style: "cancel"
                 },
                 {
                     text: i18n.t("delete"),
                     style: "destructive",
-                    onPress: () => removeOutfit(id),
-                },
+                    onPress: () => deleteOutfit(id)
+                }
             ]
+        );
+    };
+
+    const deleteOutfit = async (id: string) => {
+        const { error } = await supabase.from("outfits").delete().eq("id", id);
+
+        if (error) {
+            console.log("Error al eliminar conjunto:", error.message);
+            Alert.alert("Error", error.message);
+            return;
+        }
+
+        setSavedOutfits(previous =>
+            previous.filter(outfit => outfit.id !== id)
+        );
+
+        Alert.alert(
+            i18n.t("actionCompleted"),
+            i18n.t("outfitDeleted")
         );
     };
 
@@ -48,11 +122,16 @@ export default function SavedOutfits(){
             source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
-        
+        {loading ? (
+        <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={colors.secondary}/>
+        </View>
+        ) : (
+        <> 
         <View style={styles.container} >
-            <Sectiontitle text={"Mis Conjuntos"} tipo="Titulo" />
+            <Sectiontitle text={i18n.t("myOutfits")} tipo="Titulo" />
             <FlatList
-                data={outfitsWithClothes}
+                data={savedOutfits}
                 keyExtractor={item => item.id}
                 ListEmptyComponent={
                 <View style={styles.emptyContainer}>
@@ -72,9 +151,9 @@ export default function SavedOutfits(){
                     horizontal
                     showsHorizontalScrollIndicator={true}
                     contentContainerStyle={styles.imagesContainer}>
-                    {item.clothes.map(clothing => (
+                    {item.clothesDetails.map(clothing => (
                         <View key={clothing.id} style={styles.clothingItem} >
-                        <Image source={clothing.image}
+                        <Image source={{ uri: clothing.image }}
                             style={styles.clothingImage}
                             resizeMode="cover" />
                         <Text style={styles.clothingName} numberOfLines={2}> {clothing.name}</Text>
@@ -89,6 +168,8 @@ export default function SavedOutfits(){
                 )}
             />
             </View>
+        </>
+        )}
         </ImageBackground>
         );
 }
@@ -184,5 +265,11 @@ const getStyles = (colors: ThemeColors) =>
 
     deleteButton: {
         alignItems: 'center'
+    },
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
     },
 });
