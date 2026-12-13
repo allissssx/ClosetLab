@@ -100,7 +100,8 @@ export const translations = {
         items: "items",
         outfitName: "Outfit name",
         outfitNamePlaceholder: "E.g. Casual look",
-        outfitNameRequired: "You must enter a name for the outfit."
+        outfitNameRequired: "You must enter a name for the outfit.",
+        emptyCloset: "Your closet is empty"
 
     },
     es: {
@@ -204,6 +205,7 @@ export const translations = {
         items: "prendas",
         outfitName: "Nombre del conjunto",
         outfitNamePlaceholder: "Ej. Look casual",
-        outfitNameRequired: "Debes ingresar un nombre para el conjunto."
+        outfitNameRequired: "Debes ingresar un nombre para el conjunto.",
+        emptyCloset: "Tu closet esta vacio"
     }
 };

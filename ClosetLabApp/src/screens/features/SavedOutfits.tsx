@@ -25,9 +25,8 @@ export default function SavedOutfits(){
     const [loading, setLoading] = useState(true);
 
     const getOutfits = async () => {
-        setLoading(true);
-
         try {
+            setLoading(true);
             const { data: { user }, error: userError } = await supabase.auth.getUser();
 
             if (userError || !user) {
@@ -45,6 +44,7 @@ export default function SavedOutfits(){
 
             if (!outfits || outfits.length === 0) {
                 setSavedOutfits([]);
+                setLoading(false);
                 return;
             }
 
@@ -66,12 +66,13 @@ export default function SavedOutfits(){
             }));
 
             setSavedOutfits(outfitsWithClothes as OutfitWithClothes[]);
+            setLoading(false);
 
         } catch (error) {
             console.log("Error inesperado:", error);
         } 
         
-        setLoading(false);
+        
     };
 
     useFocusEffect(
@@ -122,14 +123,17 @@ export default function SavedOutfits(){
             source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
-        {loading ? (
-        <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={colors.secondary}/>
-        </View>
-        ) : (
-        <> 
         <View style={styles.container} >
             <Sectiontitle text={i18n.t("myOutfits")} tipo="Titulo" />
+            {loading ? (
+            <View style={styles.loadingContainer}>
+                <ActivityIndicator size="large" color={colors.secondary}/>
+            </View>
+            ) : (
+            <> 
+            {savedOutfits.length === 0 ? (
+                <Text style={styles.empty}>{i18n.t("emptyCloset")}</Text>
+            ) : (
             <FlatList
                 data={savedOutfits}
                 keyExtractor={item => item.id}
@@ -167,9 +171,10 @@ export default function SavedOutfits(){
                 </View>
                 )}
             />
+             )}
+            </>
+            )}
             </View>
-        </>
-        )}
         </ImageBackground>
         );
 }
@@ -271,5 +276,13 @@ const getStyles = (colors: ThemeColors) =>
         justifyContent: "center",
         alignItems: "center",
         minHeight: 500,
+    },
+    empty: {
+        marginTop: 40,
+        color: colors.textSecondary,
+        fontFamily: "CormorantGaramond_600SemiBold",
+        fontSize: 20,
+        textAlign: 'center',
+        paddingBottom: 5
     },
 });

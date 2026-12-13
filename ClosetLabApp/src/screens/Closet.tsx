@@ -39,7 +39,6 @@ export default function Closet({ navigation }: Props){
         if (error) {
             console.log("Error al obtener clothing:", error.message);
         } else {
-            console.log("Prendas obtenidas:", data);
             setClothesList(data as Clothing[]);
         }
         setLoading(false);
@@ -83,6 +82,9 @@ export default function Closet({ navigation }: Props){
         </View>
         ) : (
             <>
+            {prendasFiltro.length === 0 ? (
+                <Text style={styles.empty}>{i18n.t("emptyCloset")}</Text>
+            ) : (
             <FlatList
                 data={prendasFiltro}
                 numColumns={2}
@@ -100,6 +102,7 @@ export default function Closet({ navigation }: Props){
                     </Pressable>
                 )}
             />
+            )}
             </>
         )}
         </ImageBackground>
@@ -143,5 +146,13 @@ const getStyles = (colors: ThemeColors) =>
         justifyContent: "center",
         alignItems: "center",
         minHeight: 500,
+    },
+    empty: {
+        marginTop: 40,
+        color: colors.textSecondary,
+        fontFamily: "CormorantGaramond_600SemiBold",
+        fontSize: 20,
+        textAlign: 'center',
+        paddingBottom: 5
     },
 });

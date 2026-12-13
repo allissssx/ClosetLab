@@ -1,5 +1,5 @@
 
-export type Cart = {
+export type CartType = {
     id: string;
     user_id: string;
     clothing_id: string;
@@ -8,4 +8,4 @@ export type Cart = {
 };
 
 
-export type NewCartInput = Pick< Cart, "clothing_id" | "quantity">;
+export type NewCartInput = Pick< CartType, "clothing_id" | "quantity">;
