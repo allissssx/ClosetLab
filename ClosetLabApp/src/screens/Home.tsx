@@ -1,4 +1,4 @@
-import { View,Text, StyleSheet, ScrollView, ImageBackground, Switch } from "react-native"
+import { View,Text, StyleSheet, ScrollView, ImageBackground, Switch, ActivityIndicator } from "react-native"
 import ImageCarousel from "../components/ImageCarousel";
 import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
@@ -16,8 +16,10 @@ export default function Home({navigation} : any){
     const styles= getStyles(colors);
     const { language, changeLanguage } = useLanguage();
     const [images, setImages] = useState<string[]>([]);
+    const [loading, setLoading] = useState(true);
     
     const getClothes = async () => {
+        setLoading(true);
         const { data: { user }, error: userError } =
             await supabase.auth.getUser();
 
@@ -34,6 +36,8 @@ export default function Home({navigation} : any){
             const imageList = data.map((item) => item.image);
             setImages(imageList);
         }
+
+        setLoading(false);
     };
     
     useFocusEffect(
@@ -59,7 +63,12 @@ export default function Home({navigation} : any){
                 resizeMode="cover"
                 >
         <ScrollView style={styles.container}>
-
+        {loading ? (
+        <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={colors.secondary}/>
+        </View>
+        ) : (
+            <>
             <View style={styles.titles}>
                 <Sectiontitle text={"ClosetLab"} tipo={"Titulo"} />
                 <Sectiontitle text={i18n.t("header")} tipo={"Subtitulo"} />
@@ -75,6 +84,8 @@ export default function Home({navigation} : any){
                 <Text style={styles.texto}>{i18n.t("storetext")}</Text>
                 <CustomButton title={i18n.t("goStore")} onPressButton={handleOnPressStore} variant="primary" />
             </View>
+            </>
+        )}
         </ScrollView>
     </ImageBackground>
     );
@@ -119,5 +130,12 @@ const getStyles = (colors: ThemeColors) =>
         borderWidth: 1,
         borderColor: colors.secondary,
         borderRadius: 10
-    }
+    },
+
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
+    },
 });

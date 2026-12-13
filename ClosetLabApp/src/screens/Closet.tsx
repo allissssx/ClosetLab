@@ -1,4 +1,4 @@
-import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable } from "react-native"
+import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable, ActivityIndicator } from "react-native"
 import ClothingCard from "../components/ClothingCard";
 import Sectiontitle from "../components/SectionTitle";
 import { clothes } from "../utils/prendas";
@@ -22,8 +22,10 @@ export default function Closet({ navigation }: Props){
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
     const [clothesList, setClothesList] = useState<Clothing[]>([]);
+    const [loading, setLoading] = useState(true);
 
     const getClothes = async () => {
+        setLoading(true);
         const { data: { user }, error: userError } =
             await supabase.auth.getUser();
 
@@ -40,6 +42,7 @@ export default function Closet({ navigation }: Props){
             console.log("Prendas obtenidas:", data);
             setClothesList(data as Clothing[]);
         }
+        setLoading(false);
     };
 
     useFocusEffect(
@@ -74,23 +77,31 @@ export default function Closet({ navigation }: Props){
                         <CustomButton title={i18n.t("accessories")} onPressButton={() => setCategoria("Accesorio")} variant="tertiary" />   
                     </View>
                 </View>
-        <FlatList
-            data={prendasFiltro}
-            numColumns={2}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.container}
-            columnWrapperStyle={styles.row}
-            renderItem={({ item }) => (
-                <Pressable style={styles.cardContainer}
-                onPress={() => navigation.navigate("ClothingDetailScreen", { id: item.id })}>
-                    <ClothingCard
-                        name={item.name}
-                        categoria={item.category}
-                        image={item.image}
-                    />
-                </Pressable>
-            )}
+        {loading ? (
+        <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={colors.secondary}/>
+        </View>
+        ) : (
+            <>
+            <FlatList
+                data={prendasFiltro}
+                numColumns={2}
+                keyExtractor={(item) => item.id}
+                contentContainerStyle={styles.container}
+                columnWrapperStyle={styles.row}
+                renderItem={({ item }) => (
+                    <Pressable style={styles.cardContainer}
+                    onPress={() => navigation.navigate("ClothingDetailScreen", { id: item.id })}>
+                        <ClothingCard
+                            name={item.name}
+                            categoria={item.category}
+                            image={item.image}
+                        />
+                    </Pressable>
+                )}
             />
+            </>
+        )}
         </ImageBackground>
     );
 }
@@ -126,5 +137,11 @@ const getStyles = (colors: ThemeColors) =>
     },
     cardContainer: {
         width: "48%",
+    },
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
     },
 });
