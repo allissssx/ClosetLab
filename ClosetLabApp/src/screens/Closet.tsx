@@ -4,11 +4,14 @@ import Sectiontitle from "../components/SectionTitle";
 import { clothes } from "../utils/prendas";
 import CustomButton from "../components/CustomButton";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import AddClothing from "./features/AddClothing";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
+import { Clothing } from "../utils/types/Clothing";
+import { supabase } from "../lib/supabase";
+import { useFocusEffect } from "@react-navigation/native";
 
 type Props = MainTabsScreenProps<"ClosetScreen">;
 
@@ -18,7 +21,32 @@ export default function Closet({ navigation }: Props){
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-    const { clothesList } = useClothes();
+    const [clothesList, setClothesList] = useState<Clothing[]>([]);
+
+    const getClothes = async () => {
+        const { data: { user }, error: userError } =
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            console.log("Error al obtener usuario:", userError?.message);
+            return;
+        }
+
+        const { data, error } = await supabase.from("clothing").select("*").eq("user_id", user.id);
+
+        if (error) {
+            console.log("Error al obtener clothing:", error.message);
+        } else {
+            console.log("Prendas obtenidas:", data);
+            setClothesList(data as Clothing[]);
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            getClothes();
+        }, [])
+    );
 
     const prendasFiltro = clothesList.filter((item) => {
         if (categoria === "Todo") {
