@@ -13,6 +13,11 @@ export default function Profile() {
     const { language, changeLanguage } = useLanguage();
     const { logout, user } = useAuth();
     
+    const email = user?.email ?? "Sin correo";
+    const firstName = user?.user_metadata?.first_name ?? "";
+    const lastName = user?.user_metadata?.last_name ?? "";
+    const fullName = `${firstName} ${lastName}`.trim() || "Usuario";
+    
 
     const handleLogout = async () => {
     try {
@@ -40,7 +45,8 @@ export default function Profile() {
                 </View>
                 
                 <View style={styles.caja}>
-                    <Text style={styles.texto}>{i18n.t("email")}: {user?.email}</Text>
+                    <Text style={styles.texto}>{i18n.t("name")}: {fullName}</Text>
+                    <Text style={styles.texto}>{i18n.t("email")}: {email}</Text>
                 </View>
 
                 <View>
