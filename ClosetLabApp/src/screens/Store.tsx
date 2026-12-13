@@ -1,15 +1,18 @@
-import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable, Alert } from "react-native"
+import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable, Alert, ActivityIndicator } from "react-native"
 import ClothingCard from "../components/ClothingCard";
 import Sectiontitle from "../components/SectionTitle";
 import { clothes } from "../utils/prendas";
 import CustomButton from "../components/CustomButton";
 import { Ionicons } from "@expo/vector-icons";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useClothes } from "../contexts/ClothesContext";
 import { useCart } from "../contexts/CartContext";
+import { Clothing } from "../utils/types/Clothing";
+import { supabase } from "../lib/supabase";
+import { useFocusEffect } from "@react-navigation/native";
 
 type Props = MainTabsScreenProps<"StoreScreen">;
 
@@ -17,22 +20,122 @@ type Props = MainTabsScreenProps<"StoreScreen">;
 export default function Store({ navigation }: Props){
 
     const [categoria, setCategoria] = useState("Todo");
+    const [clothesList, setClothesList] = useState<Clothing[]>([]);
+    const [loading, setLoading] = useState(true);
     const {colors} = useTheme();
     const styles = getStyles(colors);
     const { language, changeLanguage } = useLanguage();
-    const { clothesList } = useClothes();
-    const { addToCart, totalItems } = useCart();
+    const [totalItems, setTotalItems] = useState(0);
 
-    const prendaVenta = clothesList.filter(
-        (item) => item.venta === true
+    const getClothes = async () => {
+        setLoading(true);
+        const { data, error } = await supabase.from("clothing").select("*").eq("venta", true);
+
+        if (error) {
+            console.log("Error al obtener prendas:", error.message);
+        } else {
+            setClothesList(data as Clothing[]);
+        }
+
+        setLoading(false);
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            getClothes();
+        }, [])
     );
+
+    const getCartTotal = async () => {
+        setLoading(true);
+        const { data: { user }, error: userError} = 
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            setTotalItems(0);
+            return;
+        }
+
+        const { data, error } = await supabase.from("cart").select("quantity").eq("user_id", user.id);
+
+        if (error) {
+            console.log("Error al obtener el carrito:", error);
+            return;
+        }
+
+        const total = data.reduce(
+            (sum, item) => sum + item.quantity,
+            0
+        );
+
+        setTotalItems(total);
+        setLoading(false);
+    };
+
+    const addToCart = async (clothing: Clothing) => {
+        setLoading(true);
+        const { data: { user }, error: userError} = 
+            await supabase.auth.getUser();
+
+        if (userError || !user) {
+            Alert.alert("Error", "Debes iniciar sesión.");
+            return;
+        }
+
+        const { data: existingItem, error: searchError } = await supabase.from("cart").select("*")
+            .eq("user_id", user.id).eq("clothing_id", clothing.id).maybeSingle();
+
+        if (searchError) {
+            Alert.alert("Error", searchError.message);
+            return;
+        }
+
+        let error;
+
+        if (existingItem) {
+            const { error: updateError } = await supabase.from("cart")
+            .update({ quantity: existingItem.quantity + 1 }).eq("id", existingItem.id).eq("user_id", user.id);
+
+            error = updateError;
+        } else {
+            const { error: insertError } = await supabase.from("cart").insert({
+                user_id: user.id,
+                clothing_id: clothing.id,
+                quantity: 1,
+            });
+
+            error = insertError;
+        }
+
+        if (error) {
+            Alert.alert("Error", error.message);
+            return;
+        }
+
+        await getCartTotal();
+
+        Alert.alert(
+            i18n.t("productAdded"),
+            `${clothing.name}${i18n.t("addedToCart")}`
+        );
+
+        setLoading(false);
+    };
     
-    const prendasFiltro = prendaVenta.filter((item) => {
+    const prendasFiltro = clothesList.filter((item) => {
         if (categoria === "Todo") {
             return true;
         }
         return item.category === categoria;
     });
+
+    useFocusEffect(
+        useCallback(() => {
+            setLoading(true);
+            getClothes();
+            getCartTotal();
+        }, [])
+    );
     
     return(
         <ImageBackground
@@ -43,6 +146,11 @@ export default function Store({ navigation }: Props){
                 <View style={styles.title}>
                     <Sectiontitle text={i18n.t("storeTitle")} tipo={"Titulo"} />
                     <View style={styles.cart}>
+                        {loading ? (
+                        <View style={styles.loadingContainer}>
+                            <ActivityIndicator size="large" color={colors.secondary}/>
+                        </View>
+                        ) : (            
                         <Pressable onPress={() => navigation.navigate("CartScreen")}>
                             <Ionicons name="cart" size={30} color={colors.title}/>
                             {totalItems > 0 && (
@@ -51,6 +159,7 @@ export default function Store({ navigation }: Props){
                             </View>
                             )}
                         </Pressable>
+                        )}
                     </View>
                 </View>
                     
@@ -80,12 +189,7 @@ export default function Store({ navigation }: Props){
                         image={item.image}
                         venta={item.venta}
                         precio={item.precio}
-                        onAddToCart={() => {addToCart(item);
-                            Alert.alert(
-                            i18n.t("productAdded"),
-                            `${item.name}` + i18n.t("addedToCart")
-                            );
-                        }}
+                        onAddToCart={() => addToCart(item)}
                     />
                 </Pressable>
             )}
@@ -154,5 +258,12 @@ const getStyles = (colors: ThemeColors) =>
         color: "white",
         fontSize: 11,
         fontWeight: "bold",
+    },
+
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
     },
 });

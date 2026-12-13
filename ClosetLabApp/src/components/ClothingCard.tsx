@@ -8,7 +8,7 @@ type cardProps= {
     categoria: string;
     image: any;
     venta?: boolean;
-    precio?: number;
+    precio?: number | null;
     onAddToCart?: () => void;
 }
 
@@ -28,7 +28,7 @@ export default function ClothingCard({name, categoria, image, venta=false, preci
             {venta &&(
                 <View>
                     <CustomButton title={i18n.t("addCart")} onPressButton={onAddToCart ?? (() => {})} variant="tertiary" />
-                    <Text style={styles.precio} >{formatearPrecio(precio)} </Text>
+                    <Text style={styles.precio} > {precio!=null ? formatearPrecio(precio) : null}  </Text>
                 </View>
                 
             )}
