@@ -1,14 +1,11 @@
 import { View,Text, StyleSheet, ImageBackground, ScrollView, FlatList, Pressable, ActivityIndicator } from "react-native"
 import ClothingCard from "../components/ClothingCard";
 import Sectiontitle from "../components/SectionTitle";
-import { clothes } from "../utils/prendas";
 import CustomButton from "../components/CustomButton";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
 import { useCallback, useState } from "react";
-import AddClothing from "./features/AddClothing";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
-import { useClothes } from "../contexts/ClothesContext";
 import { Clothing } from "../utils/types/Clothing";
 import { supabase } from "../lib/supabase";
 import { useFocusEffect } from "@react-navigation/native";

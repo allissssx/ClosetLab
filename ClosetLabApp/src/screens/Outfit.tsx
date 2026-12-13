@@ -5,9 +5,7 @@ import Sectiontitle from "../components/SectionTitle";
 import CustomButton from "../components/CustomButton";
 import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
-import { useClothes } from "../contexts/ClothesContext";
 import { MainTabsScreenProps } from "../utils/types/NavigationTypes";
-import { useOutfits } from "../contexts/OutfitContext";
 import { Clothing } from "../utils/types/Clothing";
 import { useFocusEffect } from "@react-navigation/native";
 import { supabase } from "../lib/supabase";
@@ -39,7 +37,6 @@ export default function Outfit({ navigation }: Props){
         if (error) {
             console.log("Error al obtener clothing:", error.message);
         } else {
-            console.log("Prendas obtenidas:", data);
             setClothesList(data as Clothing[]);
         }
         setLoading(false);

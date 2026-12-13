@@ -2,7 +2,6 @@ import { ImageBackground, View, StyleSheet, Image, Text, FlatList, ScrollView, P
 import { RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import Sectiontitle from "../../components/SectionTitle";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
-import { useCart } from "../../contexts/CartContext";
 import CustomButton from "../../components/CustomButton";
 import { i18n, useLanguage } from "../../contexts/LanguageContext";
 import { Clothing } from "../../utils/types/Clothing";

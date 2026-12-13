@@ -7,9 +7,6 @@ import { AuthProvider } from './src/contexts/AuthContext';
 import { ThemeProvider, useTheme } from './src/contexts/ThemeContext';
 import { StatusBar } from 'react-native';
 import { LanguageProvider } from './src/contexts/LanguageContext';
-import { ClothesProvider } from './src/contexts/ClothesContext';
-import { CartProvider } from './src/contexts/CartContext';
-import { OutfitsProvider } from './src/contexts/OutfitContext';
 
 function AppNavigation(){
   const [fontsLoaded] = useFonts({
@@ -41,13 +38,7 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <AuthProvider>
-          <ClothesProvider>
-            <CartProvider>
-              <OutfitsProvider>
-                <AppNavigation />
-              </OutfitsProvider>
-            </CartProvider>
-          </ClothesProvider>
+          <AppNavigation />
         </AuthProvider>
       </LanguageProvider>
     </ThemeProvider>

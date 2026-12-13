@@ -6,7 +6,6 @@ import { ThemeColors, useTheme } from "../contexts/ThemeContext";
 import { i18n, useLanguage } from "../contexts/LanguageContext";
 import { useFocusEffect } from "@react-navigation/native";
 import { useCallback, useState } from "react";
-import { Clothing } from "../utils/types/Clothing";
 import { supabase } from "../lib/supabase";
 
 
