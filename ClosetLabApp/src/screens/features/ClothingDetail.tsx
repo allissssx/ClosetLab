@@ -1,8 +1,13 @@
-import { View,Text, Image, StyleSheet, ImageBackground } from "react-native"
+import { View,Text, Image, StyleSheet, ImageBackground, ActivityIndicator, ScrollView } from "react-native"
 import { MainTabsScreenProps, RootStackParamList, RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { clothes } from "../../utils/prendas";
 import Sectiontitle from "../../components/SectionTitle";
 import { ThemeColors, useTheme } from "../../contexts/ThemeContext";
+import { useCallback, useState } from "react";
+import { Clothing } from "../../utils/types/Clothing";
+import { supabase } from "../../lib/supabase";
+import { useFocusEffect } from "@react-navigation/native";
+import { i18n } from "../../contexts/LanguageContext";
 
 type Props = RootStackScreenProps<"ClothingDetailScreen">;
 
@@ -10,36 +15,93 @@ type Props = RootStackScreenProps<"ClothingDetailScreen">;
 export default function ClothingDetail({ route }: Props){
 
     const { id } = route.params;
-    const prenda = clothes.find(item => item.id === id);
-
     const {colors} = useTheme();
     const styles = getStyles(colors);
+    const [clothes, setClothes] = useState<Clothing | null>(null);
+    const [loading, setLoading] = useState(true);
 
-    if (!prenda) {
-        return (
-            <View>
-                <Text>No se encontró la prenda</Text>
-            </View>
-        );
-    }
+    const getClothing = async () => {
+        setLoading(true);
+
+        const { data, error } = await supabase.from("clothing").select("*").eq("id", id).single();
+
+        if (error) {throw error}
+
+        setClothes(data as Clothing);
+
+        if (error) {
+            console.log("Error al obtener la prenda:", error);
+            setClothes(null);
+        }
+        
+        setLoading(false); 
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            getClothing();
+        }, [id])
+    );
 
     return (
         <ImageBackground
             source={colors.backgroundSecondary}
             style={styles.background}
             resizeMode="cover">
-        <View style={styles.imagecontainer}>
-            <Sectiontitle text={"Info. Prenda"} tipo={"Titulo"} />
-            <Image source={prenda.image} style={styles.image} />
+        {loading ? (
+        <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={colors.secondary}/>
         </View>
-        <View style={styles.textcontainer}>
-            <Text style={styles.texto}>{prenda.name}</Text>
-            <Text style={styles.texto}>Categoria: {prenda.category}</Text>
-            <Text style={styles.texto}>{prenda.precio!=null ?  "Precio: L " + prenda.precio : "Precio: -----"}</Text>
-            <Text style={styles.texto}>Talla: {prenda.talla}</Text>
-            <Text style={styles.texto}>Estado: {prenda.estado}</Text>
-            <Text style={styles.texto}>{prenda.venta===true ? "Disponible para venta: Si" : "Disponible para venta: No"}</Text>
-        </View>
+        ) : (
+        <>
+        {clothes==null ? (
+            <Text style={styles.empty}>{i18n.t("notFound")}</Text>
+        ) : (
+        <>
+            <ScrollView style={styles.container} >
+                <View style={styles.header}>
+                    <Sectiontitle text={i18n.t("clothingInfo")} tipo={"Titulo"} />
+                    <Image source={{ uri: clothes.image }} style={styles.image} />
+                </View>
+
+                <View style={styles.title}>
+                    <Text style={styles.name}>{clothes.name}</Text>
+                    <Text style={styles.category}>{clothes.category}</Text>
+                </View>
+
+                <View style={styles.price}>
+                    <Text style={styles.priceTitle}>{i18n.t("price")}</Text>
+                    <Text style={styles.text}>{clothes.precio != null? `L ${clothes.precio.toFixed(2)}`: i18n.t("notAvailable")}</Text>
+                </View>
+
+                <View style={styles.detalles}>
+                    <Text style={styles.text}>{i18n.t("clothingDetails")}</Text>
+
+                    <View style={styles.detalleFila}>
+                        <Text style={styles.detalleTitle}>{i18n.t("size")}</Text>
+                        <Text style={styles.detalleDesc}> {clothes.talla} </Text>
+                    </View>
+
+                    <View style={styles.separator} />
+
+                    <View style={styles.detalleFila}>
+                        <Text style={styles.detalleTitle}>{i18n.t("condition")}</Text>
+                        <Text style={styles.detalleDesc}> {clothes.estado} </Text>
+                    </View>
+
+                    <View style={styles.separator} />
+
+                    <View style={styles.detalleFila}>
+                        <Text style={styles.detalleTitle}>{i18n.t("availableForSale")}</Text>
+                        <Text style={styles.detalleDesc}>{clothes.venta ? i18n.t("yes") : i18n.t("no")}</Text>
+                    </View>
+                </View>
+                
+            </ScrollView>
+        </>
+        )}
+        </>
+        )}
         </ImageBackground>
         );
 }
@@ -51,11 +113,13 @@ const getStyles = (colors: ThemeColors) =>
         width: '100%',
         height: '100%',
     },
-    imagecontainer: {
-        alignItems: 'center',
-        padding: 20,
-        marginTop: 80,
-        gap: 30
+    container:{
+        paddingHorizontal: 20,
+        paddingVertical: 15,
+    },
+    header: {
+        paddingTop: 60,
+        alignItems:'center'
     },
     image: {
         borderRadius: 8,
@@ -63,14 +127,97 @@ const getStyles = (colors: ThemeColors) =>
         height: 300,
         resizeMode: "cover",
     },
-    texto:{
-        fontFamily: 'CormorantGaramond_400Regular',
-        fontSize: 20,
-        color: colors.textSecondary,
-        textAlign: 'center'
+    title: {
+        alignItems: "center",
+        paddingHorizontal: 25,
+        marginTop: 10,
+        marginBottom: 20,
     },
-    textcontainer:{
-        paddingHorizontal: 20,
 
-    }
+    category: {
+        fontFamily: "CormorantGaramond_400Regular",
+        fontSize: 16,
+        color: colors.textSecondary,
+        letterSpacing: 3,
+        textTransform: "uppercase",
+    },
+
+    name: {
+        fontFamily: 'PirataOne_400Regular',
+        fontSize: 50,
+        color: colors.title,
+        textAlign: "center",
+        marginTop: 5,
+    },
+    price: {
+        backgroundColor: colors.background,
+        marginHorizontal: 10,
+        padding: 20,
+        borderRadius: 15,
+        alignItems: "center",
+        borderWidth: 1,
+        borderColor: colors.secondary,
+        marginBottom: 20,
+    },
+
+    priceTitle: {
+        fontFamily: "CormorantGaramond_400Regular",
+        fontSize: 15,
+        color: colors.textSecondary,
+    },
+
+    text: {
+        fontFamily: "CormorantGaramond_600SemiBold",
+        fontSize: 25,
+        color: colors.textSecondary,
+        marginTop: 3,
+    },
+    loadingContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        minHeight: 500,
+    },
+    detalles: {
+        backgroundColor: colors.background,
+        marginHorizontal: 25,
+        padding: 20,
+        borderRadius: 15,
+        borderWidth: 1,
+        borderColor: colors.secondary,
+        marginBottom: 30
+    },
+
+    detalleFila: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        paddingVertical: 15,
+        gap: 10,
+    },
+
+    detalleTitle: {
+        fontFamily: "CormorantGaramond_400Regular",
+        fontSize: 17,
+        color: colors.textSecondary,
+        textAlign: "left"
+    },
+
+    detalleDesc: {
+        fontFamily: "CormorantGaramond_600SemiBold",
+        fontSize: 17,
+        color: colors.textSecondary,
+        textAlign: "right",
+    },
+
+    separator: {
+        height: 1,
+        backgroundColor: colors.secondary,
+    },
+    empty: {
+        color: colors.textSecondary,
+        fontFamily: "CormorantGaramond_600SemiBold",
+        fontSize: 20,
+        textAlign: "center",
+    },
 });

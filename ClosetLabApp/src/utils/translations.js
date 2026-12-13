@@ -101,7 +101,17 @@ export const translations = {
         outfitName: "Outfit name",
         outfitNamePlaceholder: "E.g. Casual look",
         outfitNameRequired: "You must enter a name for the outfit.",
-        emptyCloset: "Your closet is empty"
+        emptyCloset: "Your closet is empty",
+        notFound: "The clothes were not found.",
+        clothingInfo: "Info. Clothing",
+        price: "Price",
+        clothingDetails: "Clothing Details",
+        size: "Size",
+        condition: "Condition",
+        availableForSale: "Available for sale",
+        yes: "Yes",
+        no: "No",
+        notAvailable: "Not available",
 
     },
     es: {
@@ -206,6 +216,16 @@ export const translations = {
         outfitName: "Nombre del conjunto",
         outfitNamePlaceholder: "Ej. Look casual",
         outfitNameRequired: "Debes ingresar un nombre para el conjunto.",
-        emptyCloset: "Tu closet esta vacio"
+        emptyCloset: "Tu closet esta vacio",
+        notFound: "No se encontró la prenda",
+        price: "Precio",
+        notAvailable: "No disponible",
+        clothingDetails: "Detalles de la prenda",
+        size: "Talla",
+        condition: "Estado",
+        no: "No",
+        availableForSale: "Disponible para venta",
+        yes: "Sí",
+        clothingInfo: "Info. Prenda",
     }
 };
