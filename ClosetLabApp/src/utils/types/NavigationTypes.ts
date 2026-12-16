@@ -10,6 +10,7 @@ export type RootStackParamList ={
     AddClothingScreen: undefined;
     CartScreen: undefined;
     SavedOutfitsScreen: undefined;
+    EditClothingScreen:{id: string};
 }
 
 export type TabsParamList ={

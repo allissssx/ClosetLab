@@ -28,6 +28,7 @@ export default function Closet({ navigation }: Props){
 
         if (userError || !user) {
             console.log("Error al obtener usuario:", userError?.message);
+            setLoading(false);
             return;
         }
 
@@ -90,7 +91,7 @@ export default function Closet({ navigation }: Props){
                 columnWrapperStyle={styles.row}
                 renderItem={({ item }) => (
                     <Pressable style={styles.cardContainer}
-                    onPress={() => navigation.navigate("ClothingDetailScreen", { id: item.id })}>
+                    onPress={() => navigation.navigate("EditClothingScreen", { id: item.id })}>
                         <ClothingCard
                             name={item.name}
                             categoria={item.category}

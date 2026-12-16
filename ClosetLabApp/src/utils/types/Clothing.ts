@@ -25,3 +25,4 @@ export type Clothing = {
 
 
 export type NewClothingInput = Pick< Clothing, "user_id" | "name" | "category" | "image" | "talla" | "estado" | "venta" | "precio">;
+export type UpdateClothingInput = Pick< Clothing, "name" | "category" | "image" | "talla" | "estado" | "venta" | "precio">;

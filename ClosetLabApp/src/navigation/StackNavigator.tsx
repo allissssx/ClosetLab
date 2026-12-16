@@ -9,6 +9,7 @@ import Cart from '../screens/features/Cart';
 import SavedOutfits from '../screens/features/SavedOutfits';
 import { useAuth } from '../contexts/AuthContext';
 import { ActivityIndicator, View } from 'react-native';
+import EditClothing from '../screens/features/EditClothing';
 
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -68,6 +69,12 @@ export default function StackNavigator(){
                     <Stack.Screen
                         name="SavedOutfitsScreen"
                         component={SavedOutfits}
+                        options={{headerShown: false}}
+                    />
+
+                    <Stack.Screen
+                        name="EditClothingScreen"
+                        component={EditClothing}
                         options={{headerShown: false}}
                     />
                 </>
