@@ -189,8 +189,8 @@ export default function EditClothing({ navigation, route }: Props){
 
         if (talla.trim() === "") {
             Alert.alert(
-                i18n.t("sizeRequired"),
-                i18n.t("enterSize")
+                i18n.t("conditionRequired"),
+                i18n.t("enterCondition")
             );
             return;
         }
@@ -216,7 +216,7 @@ export default function EditClothing({ navigation, route }: Props){
             const uploadedImage = await uploadImage(image, user.id);
 
             if (!uploadedImage) {
-                Alert.alert("Error", "No se pudo subir la imagen.");
+                Alert.alert("Error", i18n.t("imageerror"));
                 return;
             }
 
@@ -239,7 +239,7 @@ export default function EditClothing({ navigation, route }: Props){
 
         Alert.alert(
             i18n.t("actionCompleted"),
-            "Prenda actualizada correctamente."
+            i18n.t("clothingUpdatedSuccessfully")
         );
 
         navigation.goBack();
@@ -300,7 +300,7 @@ export default function EditClothing({ navigation, route }: Props){
                     <CustomInput onChangeText={setEstado}
                         value={estado}
                         placeholder={i18n.t("conditionPlaceholder")}
-                        obligatorio={false}/>
+                        obligatorio={true}/>
 
                     <CustomInput onChangeText={setTalla}
                         value={talla}
@@ -332,7 +332,9 @@ export default function EditClothing({ navigation, route }: Props){
 
             </View>
 
-            <CustomButton title={i18n.t("updateClothing")} onPressButton={handleSave} variant="secondary"/>
+            <CustomButton title={saving ? i18n.t("saving") : i18n.t("updateClothing")}
+            onPressButton={handleSave} variant="secondary"
+            disabled={saving ? true : false} />
             <CustomButton title={i18n.t("deleteClothing")} onPressButton={handleDelete} variant="primary"/>
 
         </View>
@@ -352,7 +354,7 @@ const getStyles = (colors: ThemeColors) =>
 
     container: {
         padding: 20,
-        paddingTop: 60,
+        paddingTop: 30,
         alignItems: 'center',
     },
 

@@ -114,6 +114,11 @@ export const translations = {
         yes: "Yes",
         no: "No",
         notAvailable: "Not available",
+        saving: "Saving...",
+        imageerror: "The image could not be uploaded.",
+        clothingUpdatedSuccessfully: "Clothing updated successfully.",
+        conditionRequired: "Condition is required",
+        enterCondition: "Please enter the condition of your clothing item.",
 
     },
     es: {
@@ -231,5 +236,10 @@ export const translations = {
         availableForSale: "Disponible para venta",
         yes: "Sí",
         clothingInfo: "Info. Prenda",
+        saving: "Guardando...",
+        imageerror: "No se pudo subir la imagen.",
+        clothingUpdatedSuccessfully: "Prenda actualizada correctamente.",
+        conditionRequired: "Estado requerido",
+        enterCondition: "Por favor, indique el estado de su prenda."
     }
 };

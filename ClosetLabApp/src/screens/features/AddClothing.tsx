@@ -131,6 +131,22 @@ export default function AddClothing({ navigation }: Props){
             return;
         }
 
+        if (estado.trim() === "") {
+            Alert.alert(
+                i18n.t("categoryRequired"),
+                i18n.t("enterCategory")
+            );
+            return;
+        }
+
+        if (talla.trim() === "") {
+            Alert.alert(
+                i18n.t("conditionRequired"),
+                i18n.t("enterCondition")
+            );
+            return;
+        }
+
         const categoriasValidas: ClothingCategory[] = [
             "Top",
             "Bottom",
@@ -245,7 +261,7 @@ export default function AddClothing({ navigation }: Props){
                     <CustomInput onChangeText={setEstado}
                         value={estado}
                         placeholder={i18n.t("conditionPlaceholder")}
-                        obligatorio={false}/>
+                        obligatorio={true}/>
 
                     <CustomInput onChangeText={setTalla}
                         value={talla}
