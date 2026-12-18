@@ -259,9 +259,37 @@ export default function EditClothing({ navigation, route }: Props){
         }
     };
 
-    const handleDelete = async () => {
+    const handleDelete = (id: string) => {
+        Alert.alert(
+            i18n.t("deleteClothing"),
+            i18n.t("confirmDeleteClothing"),
+            [
+                {
+                    text: i18n.t("cancel"),
+                    style: "cancel"
+                },
+                {
+                    text: i18n.t("delete"),
+                    style: "destructive",
+                    onPress: () => deleteClothing(id)
+                }
+            ]
+        );
+    };
 
-    }
+    const deleteClothing = async (id: string) => {
+        const { error } = await supabase.from("clothing").delete().eq("id", id);
+
+        if (error) {
+            console.log("Error al eliminar prenda:", error.message);
+            Alert.alert("Error", error.message);
+            return;
+        }
+        Alert.alert(
+            i18n.t("actionCompleted"),
+            i18n.t("clothingDeleted")
+        );
+    };
 
 
     return(
@@ -335,7 +363,7 @@ export default function EditClothing({ navigation, route }: Props){
             <CustomButton title={saving ? i18n.t("saving") : i18n.t("updateClothing")}
             onPressButton={handleSave} variant="secondary"
             disabled={saving ? true : false} />
-            <CustomButton title={i18n.t("deleteClothing")} onPressButton={handleDelete} variant="primary"/>
+            <CustomButton title={i18n.t("deleteClothing")} onPressButton={() => handleDelete(id)} variant="primary"/>
 
         </View>
 

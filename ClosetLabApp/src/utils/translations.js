@@ -120,6 +120,9 @@ export const translations = {
         conditionRequired: "Condition is required",
         enterCondition: "Please enter the condition of your clothing item.",
         noavailable: "No clothing is available",
+        deleteClothing: "Delete clothing",
+        confirmDeleteClothing: "Are you sure you want to delete this clothing item?",
+        clothingDeleted: "The clothing item was successfully deleted.",
 
     },
     es: {
@@ -243,5 +246,8 @@ export const translations = {
         conditionRequired: "Estado requerido",
         enterCondition: "Por favor, indique el estado de su prenda.",
         noavailable: "No hay prendas disponibles",
+        deleteClothing: "Eliminar prenda",
+        confirmDeleteClothing: "¿Estás seguro de que deseas eliminar esta prenda?",
+        clothingDeleted: "La prenda se eliminó correctamente.",
     }
 };
