@@ -272,9 +272,10 @@ export default function EditClothing({ navigation, route }: Props){
                     text: i18n.t("delete"),
                     style: "destructive",
                     onPress: () => deleteClothing(id)
-                }
+                },
             ]
         );
+        
     };
 
     const deleteClothing = async (id: string) => {
@@ -289,6 +290,7 @@ export default function EditClothing({ navigation, route }: Props){
             i18n.t("actionCompleted"),
             i18n.t("clothingDeleted")
         );
+        navigation.goBack();
     };
 
 
