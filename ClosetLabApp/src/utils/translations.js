@@ -8,7 +8,7 @@ export const translations = {
         forgot: "Forgot my password",
         invalid: "Invalid email",
         weak: "Password is weak",
-        name: "First Name",
+        name: "Name",
         lastname: "Last Name",
         already: "Already have an account?",
         header: "Discover new combinations with what you already own",

@@ -45,6 +45,7 @@ export default function Cart(){
 
             if (!cart || cart.length === 0) {
                 setCartItems([]);
+                setLoading(false);
                 return;
             }
 

@@ -20,14 +20,14 @@ export default function Profile() {
     
 
     const handleLogout = async () => {
-    try {
-        await logout();
-    } catch (error: any) {
-        Alert.alert(
-            "Error",
-            error.message || "No fue posible cerrar sesión."
-        );
-    }
+        try {
+            await logout();
+        } catch (error: any) {
+            Alert.alert(
+                "Error",
+                error.message || "No fue posible cerrar sesión."
+            );
+        }
     };
 
     return (
@@ -41,7 +41,6 @@ export default function Profile() {
                 <View style={styles.header}>
                     <Sectiontitle text={i18n.t("profile")} tipo={"Titulo"}  />
                     <Image source={require('../../assets/perfil.jpg')} style={styles.imagen}/>
-                    <CustomButton title={i18n.t("edit")} onPressButton={()=>{}} variant="tertiary"/>
                 </View>
                 
                 <View style={styles.caja}>
@@ -65,7 +64,6 @@ export default function Profile() {
                     </View>
                 </View>
 
-                <CustomButton title={i18n.t("change")} onPressButton={()=>{}} variant="tertiary"/>
                 
             </ScrollView>
 

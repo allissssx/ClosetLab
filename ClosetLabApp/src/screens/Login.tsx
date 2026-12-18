@@ -68,10 +68,6 @@ export default function Login ({navigation} : any){
         navigation.navigate("RegisterScreen")
     }
 
-    const handleOnPressForgotPwd = () => {
-        console.log("");
-    }
-
 
     return(
         <ImageBackground
@@ -96,7 +92,6 @@ export default function Login ({navigation} : any){
                 placeholder={i18n.t("password")}
                 type='password'
             />
-            <CustomButton title = {i18n.t("forgot")} onPressButton={handleOnPressForgotPwd} variant='tertiary' disabled />
 
 
             <View style ={styles.buttonsContainer}>
