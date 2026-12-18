@@ -1,4 +1,4 @@
-import { View,Text, Image, StyleSheet, ImageBackground, ActivityIndicator, ScrollView } from "react-native"
+import { View,Text, Image, StyleSheet, ImageBackground, ActivityIndicator, ScrollView, Alert } from "react-native"
 import { MainTabsScreenProps, RootStackParamList, RootStackScreenProps } from "../../utils/types/NavigationTypes";
 import { clothes } from "../../utils/prendas";
 import Sectiontitle from "../../components/SectionTitle";
@@ -8,6 +8,7 @@ import { Clothing } from "../../utils/types/Clothing";
 import { supabase } from "../../lib/supabase";
 import { useFocusEffect } from "@react-navigation/native";
 import { i18n } from "../../contexts/LanguageContext";
+import CustomButton from "../../components/CustomButton";
 
 type Props = RootStackScreenProps<"ClothingDetailScreen">;
 
@@ -42,6 +43,55 @@ export default function ClothingDetail({ route }: Props){
             getClothing();
         }, [id])
     );
+
+    const addToCart = async (clothing: Clothing) => {
+        setLoading(true);
+        const { data: { user }, error: userError} = 
+            await supabase.auth.getUser();
+    
+        if (userError || !user) {
+            Alert.alert("Error", "Debes iniciar sesión.");
+            return;
+        }
+    
+        const { data: existingItem, error: searchError } = await supabase.from("cart").select("*")
+            .eq("user_id", user.id).eq("clothing_id", clothing.id).maybeSingle();
+
+        if (searchError) {
+            Alert.alert("Error", searchError.message);
+            return;
+        }
+    
+        let error;
+    
+        if (existingItem) {
+            const { error: updateError } = await supabase.from("cart")
+            .update({ quantity: existingItem.quantity + 1 }).eq("id", existingItem.id).eq("user_id", user.id);
+    
+            error = updateError;
+        } else {
+            const { error: insertError } = await supabase.from("cart").insert({
+                user_id: user.id,
+                clothing_id: clothing.id,
+                quantity: 1,
+            });
+
+                error = insertError;
+        }
+    
+        if (error) {
+            Alert.alert("Error", error.message);
+            return;
+        }
+    
+    
+        Alert.alert(
+            i18n.t("productAdded"),
+            `${clothing.name}${i18n.t("addedToCart")}`
+        );
+    
+        setLoading(false);
+    }
 
     return (
         <ImageBackground
@@ -95,6 +145,10 @@ export default function ClothingDetail({ route }: Props){
                         <Text style={styles.detalleTitle}>{i18n.t("availableForSale")}</Text>
                         <Text style={styles.detalleDesc}>{clothes.venta ? i18n.t("yes") : i18n.t("no")}</Text>
                     </View>
+                </View>
+
+                <View style={styles.boton} >
+                    <CustomButton title={i18n.t("addCart")} onPressButton={() => addToCart(clothes)} variant="primary"/>
                 </View>
                 
             </ScrollView>
@@ -185,7 +239,6 @@ const getStyles = (colors: ThemeColors) =>
         borderRadius: 15,
         borderWidth: 1,
         borderColor: colors.secondary,
-        marginBottom: 30
     },
 
     detalleFila: {
@@ -219,5 +272,11 @@ const getStyles = (colors: ThemeColors) =>
         fontFamily: "CormorantGaramond_600SemiBold",
         fontSize: 20,
         textAlign: "center",
+    },
+
+    boton:{
+        alignItems: 'center',
+        marginBottom: 40,
+        paddingBottom: 30
     },
 });

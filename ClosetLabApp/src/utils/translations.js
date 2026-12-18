@@ -119,6 +119,7 @@ export const translations = {
         clothingUpdatedSuccessfully: "Clothing updated successfully.",
         conditionRequired: "Condition is required",
         enterCondition: "Please enter the condition of your clothing item.",
+        noavailable: "No clothing is available",
 
     },
     es: {
@@ -240,6 +241,7 @@ export const translations = {
         imageerror: "No se pudo subir la imagen.",
         clothingUpdatedSuccessfully: "Prenda actualizada correctamente.",
         conditionRequired: "Estado requerido",
-        enterCondition: "Por favor, indique el estado de su prenda."
+        enterCondition: "Por favor, indique el estado de su prenda.",
+        noavailable: "No hay prendas disponibles",
     }
 };
